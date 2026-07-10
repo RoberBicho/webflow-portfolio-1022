@@ -1,0 +1,223 @@
+/* ==========================================================================
+   globals.css — Design tokens + base heredada de Webflow (portada fielmente)
+   Fuente de verdad de valores: legacy/style.css. Ver
+   specs/001-webflow-nextjs-migration/data-model.md (Entity: DesignToken).
+   ========================================================================== */
+
+/* ---------- Design tokens (extraídos literalmente de legacy/style.css) ---------- */
+:root {
+  /* Color */
+  --color-page-bg: #424549; /* body background del sitio (oscuro) */
+  --color-surface: #fff;
+  --color-text: #333;
+  --color-accent: #1f6fff; /* enlaces, h3, botón primario */
+  --color-accent-hover: #000;
+  --color-cta: #da485a; /* botón "¿Hablamos?" */
+  --color-nav-text: #4e3e40;
+  --color-border: #e2e2e2;
+
+  /* Tipografía */
+  --font-body: var(--font-source-sans), 'Source Sans Pro', sans-serif;
+  --font-heading: var(--font-montserrat), 'Montserrat', sans-serif;
+  --font-size-base: 15px;
+  --line-height-base: 23px;
+
+  /* Layout */
+  --container-max: 940px;
+  --container-max-991: 728px;
+
+  /* Breakpoints (referencia — 15 media queries del original: 991/767/479) */
+  --bp-tablet: 991px;
+  --bp-mobile-l: 767px;
+  --bp-mobile-s: 479px;
+}
+
+/* ---------- Reset moderno mínimo (reemplaza el base de Webflow/IE) ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background-color: var(--color-page-bg);
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+  border-radius: 3px;
+}
+
+/* ---------- Tipografía heredada (valores del sitio actual) ---------- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+h1 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 38px;
+  line-height: 44px;
+  font-weight: 700;
+}
+
+h2 {
+  margin: 20px 0;
+  font-size: 29px;
+  line-height: 36px;
+  font-weight: 400;
+}
+
+h3 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  color: var(--color-accent);
+  font-size: 24px;
+  line-height: 30px;
+}
+
+h4 {
+  margin: 10px 0;
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+h5 {
+  margin: 10px 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+h6 {
+  margin: 10px 0;
+  font-size: 15px;
+  line-height: 18px;
+  font-weight: 700;
+}
+
+p {
+  margin-bottom: 15px;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+li {
+  margin-bottom: -3px;
+  padding-left: 8px;
+}
+
+blockquote {
+  margin-bottom: 30px;
+  padding: 0 20px;
+  border-left: 5px solid var(--color-border);
+  font-size: 20px;
+  line-height: 29px;
+}
+
+/* ---------- Sistema grid (portado de Webflow para paridad del marcado) ----------
+   Las primitivas Container/Row/Col (components/layout) emiten estas clases.
+   Equivale a la grid `w-container / w-row / w-col` original. */
+.container {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: var(--container-max);
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -10px;
+  margin-right: -10px;
+}
+
+.col {
+  position: relative;
+  width: 100%;
+  min-height: 1px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.col-1 { flex: 0 0 8.33333333%; max-width: 8.33333333%; }
+.col-2 { flex: 0 0 16.66666667%; max-width: 16.66666667%; }
+.col-3 { flex: 0 0 25%; max-width: 25%; }
+.col-4 { flex: 0 0 33.33333333%; max-width: 33.33333333%; }
+.col-5 { flex: 0 0 41.66666667%; max-width: 41.66666667%; }
+.col-6 { flex: 0 0 50%; max-width: 50%; }
+.col-7 { flex: 0 0 58.33333333%; max-width: 58.33333333%; }
+.col-8 { flex: 0 0 66.66666667%; max-width: 66.66666667%; }
+.col-9 { flex: 0 0 75%; max-width: 75%; }
+.col-10 { flex: 0 0 83.33333333%; max-width: 83.33333333%; }
+.col-11 { flex: 0 0 91.66666667%; max-width: 91.66666667%; }
+.col-12 { flex: 0 0 100%; max-width: 100%; }
+
+/* Tablet: container 728px (regla del original @max-width:991px) */
+@media screen and (max-width: 991px) {
+  .container {
+    max-width: var(--container-max-991);
+  }
+}
+
+/* Móvil: las columnas apilan a 100% (comportamiento por defecto de Webflow) */
+@media screen and (max-width: 767px) {
+  .container {
+    max-width: none;
+  }
+  [class*='col-'] {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+/* ---------- Accesibilidad ---------- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

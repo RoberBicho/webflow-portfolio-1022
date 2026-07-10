@@ -1,0 +1,19 @@
+# MCP config con API keys — no subir
+.mcp.json
+.claude.json
+
+# Skills instalados localmente
+.agents/
+
+# Carpeta de agente — puede contener credenciales/tokens
+.claude/
+
+# Next.js / Node
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.vercel/
+npm-debug.log*
+.DS_Store
