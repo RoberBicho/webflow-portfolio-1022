@@ -5,6 +5,8 @@
   "description": "Portfolio de Roberto Sánchez — migración de Webflow a Next.js",
   "scripts": {
     "dev": "next dev",
+    "optimize:images": "node scripts/optimize-images.mjs",
+    "prebuild": "node scripts/optimize-images.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
@@ -26,6 +28,7 @@
     "eslint": "^9.17.0",
     "eslint-config-next": "^15.1.0",
     "prettier": "^3.4.0",
+    "sharp": "^0.35.3",
     "typescript": "^5.7.0"
   }
 }

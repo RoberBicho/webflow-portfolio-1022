@@ -11,7 +11,7 @@ export function Col({
 }: {
   span?: number;
   className?: string;
-  children: ReactNode;
+  children?: ReactNode;
 }) {
   return (
     <div className={['col', `col-${span}`, className].filter(Boolean).join(' ')}>{children}</div>

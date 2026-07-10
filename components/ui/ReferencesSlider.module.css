@@ -1,0 +1,107 @@
+/* Carrusel de referencias (← .testimonials / .mask-2 / .eslide de Webflow). */
+.testimonials {
+  position: relative;
+  height: 400px;
+  margin: 0 140px;
+  background-color: #fff;
+}
+
+.mask {
+  height: 340px;
+  margin: 0 10px;
+  padding: 0 25px 0 30px;
+  overflow: hidden;
+  background-color: #fff;
+}
+
+.slide {
+  height: 280px;
+  margin: 40px 60px 0 0;
+  border: 3px solid #b2cdff;
+  border-radius: 15px;
+  background-color: #fff;
+  box-shadow: 11px 11px 8px 1px rgba(0, 0, 0, 0.48);
+  overflow: hidden;
+}
+
+.quote {
+  margin: 40px 40px 0;
+  color: #4e3e40;
+  font-size: 17px;
+  font-style: italic;
+}
+
+.author {
+  margin: 50px 40px 10px;
+  color: #4e3e40;
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+.stars {
+  display: flex;
+  gap: 2px;
+  margin: 0 40px;
+}
+
+/* Flechas de navegación (← .w-slider-arrow-*). */
+.arrow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #4e3e40;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+.arrowLeft {
+  left: 0;
+}
+.arrowRight {
+  right: 0;
+}
+.arrow:hover {
+  color: #1f6fff;
+}
+
+/* Puntos de navegación (← .w-slider-nav). */
+.nav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgba(78, 62, 64, 0.35);
+  cursor: pointer;
+}
+.dotActive {
+  background-color: #4e3e40;
+}
+
+@media screen and (max-width: 991px) {
+  .testimonials {
+    margin: 0;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .testimonials {
+    height: 475px;
+  }
+}

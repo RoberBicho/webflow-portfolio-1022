@@ -3,6 +3,7 @@ import { montserrat, sourceSans } from './fonts';
 import { Nav } from '@/components/layout/Nav';
 import { Footer } from '@/components/layout/Footer';
 import './globals.css';
+import './legacy-ui.css';
 
 /**
  * Metadata base del sitio (contracts/page-metadata.md). Cada página añade su
@@ -29,10 +30,8 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     images: ['/assets/img/og-default.jpg'],
   },
-  icons: {
-    icon: '/favicon.ico',
-    apple: '/apple-icon.png',
-  },
+  // Favicon y apple-touch-icon se resuelven por convención de App Router
+  // (app/icon.png y app/apple-icon.png), autoalojados (T015).
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

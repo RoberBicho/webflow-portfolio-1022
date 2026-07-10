@@ -1,0 +1,41 @@
+/* Tarjeta de la sección "Qué puedo ofrecer" (← .div-block-9 y descendientes). */
+.card {
+  margin: 10px 20px 20px;
+  padding: 0 0 40px;
+  border-radius: 8px;
+  background-color: #fff;
+  box-shadow: 4px 0 6px 3px #f3cccc;
+}
+
+.icon {
+  display: block;
+  margin-top: 40px;
+  margin-left: 20px;
+}
+
+.title {
+  margin: 20px 20px 10px;
+  color: #4e3e40;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  line-height: 30px;
+}
+
+.text {
+  margin: 0 20px 20px;
+  color: #4e3e40;
+  font-size: 17px;
+}
+
+.divider {
+  margin: 10px 20px;
+  border-top: 1px solid #333;
+  box-shadow: 1px 1px 3px 0 #000;
+  opacity: 0.42;
+}
+
+.tags {
+  margin: 20px;
+  color: #4e3e40;
+  font-size: 17px;
+}

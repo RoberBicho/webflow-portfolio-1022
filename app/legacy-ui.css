@@ -1,0 +1,501 @@
+/* ==========================================================================
+   legacy-ui.css — Estilos de sección portados 1:1 desde legacy/style.css.
+   Hoja global única (como el style.css original) importada en app/layout.tsx.
+   Solo incluye las clases realmente usadas por las páginas migradas; se han
+   descartado variantes muertas y toda referencia al CDN de Webflow (los
+   fondos ocultos/tapados se omiten para no emitir peticiones externas).
+   Los widgets (Card, ProgressBar, ReferencesSlider) llevan su CSS Module.
+   ========================================================================== */
+
+/* ---------- Secciones base ---------- */
+.section {
+  position: relative;
+  margin-top: -72px;
+  padding-top: 80px;
+  padding-bottom: 80px;
+  background-color: #fff;
+}
+.section.overflow-none {
+  overflow: hidden;
+}
+
+/* ---------- Hero (vídeo de fondo + overlay) ---------- */
+.container.hero-container {
+  margin-top: 0;
+  text-align: center;
+}
+.hero-overlay-block {
+  width: 100%;
+  height: 100%;
+  padding-top: 140px;
+  padding-bottom: 147px;
+  padding-left: 0;
+  background-color: rgba(178, 205, 255, 0.75);
+}
+.hero-main-title {
+  margin-top: 0;
+  font-family: var(--font-body);
+  color: #4e3e40;
+  font-size: 70px;
+  line-height: 54px;
+  font-weight: 600;
+}
+.hero-main-title.subtitle {
+  display: block;
+  width: 70%;
+  margin: 35px auto 0;
+  font-size: 22px;
+  line-height: 32px;
+  font-weight: 600;
+}
+.heading-2,
+.heading-3,
+.heading-15 {
+  color: #4e3e40;
+}
+/* Bloque de iconos sociales del hero: oculto en el sitio original. */
+.div-block {
+  position: static;
+  display: none;
+  overflow: visible;
+  margin-top: 14px;
+}
+
+/* ---------- Intro (Deporte / Negocio) ---------- */
+.container.home-intro-container {
+  height: 610px;
+  margin-top: -127px;
+  margin-bottom: 0;
+  text-align: center;
+}
+.columns-2 {
+  margin-top: 29px;
+}
+.image-2 {
+  overflow: visible;
+}
+.heading-16,
+.heading-17 {
+  color: #4e3e40;
+}
+.text-block-8,
+.text-block-9 {
+  color: #4e3e40;
+  font-size: 17px;
+}
+
+/* ---------- Sección "Qué puedo ofrecer" (cards) ---------- */
+.cards-section {
+  padding-top: 0;
+  padding-bottom: 126px;
+  background-color: #b2cdff;
+  opacity: 1;
+}
+.centered-container {
+  flex: 1;
+  text-align: center;
+}
+.heading-4 {
+  margin-top: 28px;
+  justify-content: center;
+  color: #4e3e40;
+  font-size: 40px;
+  text-align: left;
+}
+.paragraph {
+  margin-top: 40px;
+  margin-bottom: 40px;
+  color: #4e3e40;
+  font-size: 17px;
+  font-weight: 600;
+}
+.cards-grid-container {
+  display: grid;
+  margin-right: -42px;
+  margin-left: -42px;
+  grid-auto-columns: 1fr;
+  grid-column-gap: 40px;
+  grid-row-gap: 40px;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: auto;
+  text-align: left;
+}
+
+/* ---------- Sección Fortalezas/Debilidades (mockup + progress) ---------- */
+.home-mockup {
+  position: absolute;
+  left: -290px;
+  top: 3px;
+  z-index: 3;
+  width: 701px;
+  border-radius: 8px;
+}
+.home-mockup-column {
+  min-height: 1px;
+}
+.info-column-right {
+  padding-top: 60px;
+  padding-bottom: 20px;
+  padding-left: 70px;
+}
+.info-column-right.responsive {
+  padding-top: 0;
+  padding-bottom: 40px;
+}
+.section-title {
+  margin-top: 40px;
+  color: #4e3e40;
+  font-size: 46px;
+  line-height: 39px;
+}
+.long-feature-title {
+  margin-top: 10px;
+  margin-bottom: 14px;
+  color: #4e3e40;
+  font-size: 19px;
+}
+
+/* ---------- Sección "Sobre mí" (image-section) ---------- */
+.image-section {
+  margin-top: 0;
+  padding-top: 0;
+}
+.image-section-overlay {
+  width: 100%;
+  height: 100%;
+  padding-top: 145px;
+  padding-bottom: 105px;
+  background-color: rgba(44, 46, 49, 0.7);
+  color: #fff;
+}
+.image-section-overlay.color {
+  background-color: #b2cdff;
+}
+.section-title-wrapper {
+  display: block;
+  width: 60%;
+  margin-right: auto;
+  margin-bottom: 60px;
+}
+.section-title-wrapper.full {
+  width: 100%;
+  margin-top: -119px;
+}
+.section-description {
+  color: inherit;
+}
+.section-description.small {
+  width: 90%;
+}
+.bold-text {
+  color: #4e3e40;
+}
+.feature-info-row {
+  margin-top: 40px;
+}
+.feature-info-column {
+  padding-right: 20px;
+}
+.feature-info-block {
+  position: relative;
+  width: 90%;
+  text-align: justify;
+}
+.feature-info-icon {
+  height: 35px;
+  margin-right: 15px;
+  float: left;
+  opacity: 1;
+}
+.feature-info-title {
+  margin-top: 8px;
+  margin-bottom: 30px;
+  color: #4e3e40;
+  font-size: 21px;
+  font-weight: 900;
+}
+.feature-info-paragraph {
+  opacity: 0.7;
+  color: #4e3e40;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* ---------- Sección Referencias (cabecera) ---------- */
+.no_testimonials {
+  /* contenedor del bloque de referencias */
+}
+.div-block-13 {
+  margin-right: 20px;
+  margin-bottom: 20px;
+  margin-left: 20px;
+}
+.heading-8 {
+  /* En el original era un <h1>; se migra a <h2> con el tamaño de h1 para no
+     duplicar el h1 de la página, conservando la apariencia. */
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #4e3e40;
+  font-size: 38px;
+  line-height: 44px;
+  font-weight: 700;
+  text-align: center;
+}
+.text-block-5 {
+  color: #4e3e40;
+  font-size: 17px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Responsive (media queries del original: 991 / 767 / 479)
+   ========================================================================== */
+@media screen and (max-width: 991px) {
+  .container.home-intro-container {
+    margin-top: -105px;
+  }
+  .section.overflow-none {
+    position: static;
+    overflow: visible;
+  }
+  .section-title-wrapper {
+    width: 85%;
+    margin-bottom: 40px;
+  }
+  .section-title-wrapper.full {
+    margin-top: -96px;
+    margin-bottom: 20px;
+    padding-right: 40px;
+  }
+  .section-title {
+    margin-bottom: 4px;
+    font-size: 31px;
+    line-height: 30px;
+  }
+  .section-description {
+    margin-top: 20px;
+    font-size: 19px;
+  }
+  .section-description.small {
+    width: 80%;
+  }
+  .image-section-overlay,
+  .image-section-overlay.color {
+    padding: 90px 45px;
+  }
+  .info-column-right {
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: 40px;
+  }
+  .info-column-right.responsive {
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: 50px;
+  }
+  .feature-info-title {
+    margin-top: 0;
+    font-size: 17px;
+  }
+  .feature-info-paragraph {
+    text-align: left;
+  }
+  .hero-main-title {
+    font-size: 60px;
+    line-height: 44px;
+  }
+  .hero-main-title.subtitle {
+    width: 80%;
+    margin-bottom: 30px;
+    line-height: 34px;
+  }
+  .home-mockup {
+    left: -350px;
+    top: -27px;
+    overflow: visible;
+    width: 500px;
+    margin-top: 184px;
+    margin-right: 0;
+    margin-left: 134px;
+  }
+  .hero-overlay-block {
+    padding-top: 180px;
+    padding-bottom: 180px;
+  }
+  .cards-grid-container {
+    margin-right: 0;
+    margin-left: 0;
+    grid-column-gap: 20px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .container.home-intro-container {
+    height: auto;
+    margin-top: -44px;
+  }
+  .section.overflow-none {
+    margin-top: -30px;
+  }
+  .section-title-wrapper {
+    width: 95%;
+    margin-bottom: 40px;
+  }
+  .section-title-wrapper.full {
+    margin-top: -59px;
+    margin-bottom: 30px;
+  }
+  .section-title {
+    margin-bottom: 10px;
+    font-size: 26px;
+    line-height: 30px;
+  }
+  .section-description.small {
+    width: 100%;
+    font-size: 18px;
+  }
+  .image-section-overlay {
+    padding: 60px 25px;
+  }
+  .image-section-overlay.color {
+    padding: 25px;
+  }
+  .info-column-right,
+  .info-column-right.responsive {
+    padding-left: 0;
+  }
+  .feature-info-row {
+    margin-top: 0;
+  }
+  .feature-info-column {
+    padding-right: 0;
+    padding-bottom: 10px;
+    padding-left: 0;
+  }
+  .feature-info-icon {
+    margin-top: -12px;
+  }
+  .feature-info-title {
+    margin-bottom: 13px;
+  }
+  .hero-main-title {
+    margin-bottom: 10px;
+    font-size: 40px;
+  }
+  .hero-main-title.subtitle {
+    margin-top: 0;
+    font-size: 16px;
+    line-height: 25px;
+  }
+  .home-mockup {
+    left: -350px;
+    top: 0;
+    right: -350px;
+    display: block;
+    width: auto;
+    height: 290px;
+    margin: 1px auto 0;
+  }
+  .home-mockup-column {
+    height: 290px;
+  }
+  .hero-overlay-block {
+    padding: 130px 25px;
+  }
+  .cards-section {
+    padding: 40px 20px;
+  }
+  .cards-grid-container {
+    max-width: none;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+  }
+  .text-block-8 {
+    margin-top: 0;
+    margin-bottom: 10px;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .container.home-intro-container {
+    margin-top: -32px;
+  }
+  .section.no_testimonials {
+    display: none;
+  }
+  .section-title-wrapper {
+    width: 100%;
+    margin-bottom: 30px;
+  }
+  .section-title-wrapper.full {
+    margin-top: -51px;
+    margin-bottom: 20px;
+    padding-right: 0;
+  }
+  .section-title {
+    font-size: 25px;
+    line-height: 26px;
+  }
+  .section-description {
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 23px;
+  }
+  .section-description.small {
+    width: 100%;
+    margin-top: 15px;
+    font-size: 17px;
+    line-height: 25px;
+  }
+  .long-feature-title {
+    margin-bottom: 7px;
+  }
+  .feature-info-column.last {
+    padding-bottom: 0;
+  }
+  .feature-info-icon {
+    height: 25px;
+    margin-top: -3px;
+  }
+  .feature-info-title {
+    margin-bottom: 12px;
+  }
+  .hero-main-title {
+    font-size: 30px;
+    line-height: 37px;
+  }
+  .hero-main-title.subtitle {
+    width: 90%;
+    margin-top: 15px;
+    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .home-mockup {
+    display: block;
+    height: 160px;
+  }
+  .home-mockup-column {
+    height: 180px;
+  }
+  .hero-overlay-block {
+    padding: 90px 15px 110px;
+  }
+  .heading-2,
+  .heading-3 {
+    justify-content: center;
+  }
+  .centered-container {
+    text-align: left;
+  }
+  .cards-grid-container {
+    margin-right: 0;
+    margin-left: 0;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    grid-template-columns: 1fr;
+  }
+  .heading-4 {
+    white-space: nowrap;
+  }
+}
