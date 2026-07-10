@@ -35,7 +35,7 @@ export function ProgressBar({ label, width, display }: ProgressBarProps) {
           io.disconnect();
         }
       },
-      { threshold: 0.25 },
+      { threshold: 0.25 }
     );
     io.observe(el);
     return () => io.disconnect();

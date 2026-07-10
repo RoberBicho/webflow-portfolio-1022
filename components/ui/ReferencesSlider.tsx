@@ -49,10 +49,20 @@ export function ReferencesSlider({ references }: { references: Reference[] }) {
         <ReferenceCard {...references[index]} />
       </div>
 
-      <button type="button" className={`${styles.arrow} ${styles.arrowLeft}`} onClick={prev} aria-label="Anterior">
+      <button
+        type="button"
+        className={`${styles.arrow} ${styles.arrowLeft}`}
+        onClick={prev}
+        aria-label="Anterior"
+      >
         ‹
       </button>
-      <button type="button" className={`${styles.arrow} ${styles.arrowRight}`} onClick={next} aria-label="Siguiente">
+      <button
+        type="button"
+        className={`${styles.arrow} ${styles.arrowRight}`}
+        onClick={next}
+        aria-label="Siguiente"
+      >
         ›
       </button>
 

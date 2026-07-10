@@ -42,10 +42,20 @@ async function convert(file) {
 
   const jobs = [];
   if (!(await upToDate(file, webp))) {
-    jobs.push(sharp(file).webp({ quality: 80 }).toFile(webp).then(() => 'webp'));
+    jobs.push(
+      sharp(file)
+        .webp({ quality: 80 })
+        .toFile(webp)
+        .then(() => 'webp')
+    );
   }
   if (!(await upToDate(file, avif))) {
-    jobs.push(sharp(file).avif({ quality: 55 }).toFile(avif).then(() => 'avif'));
+    jobs.push(
+      sharp(file)
+        .avif({ quality: 55 })
+        .toFile(avif)
+        .then(() => 'avif')
+    );
   }
   const done = await Promise.all(jobs);
   return { done };

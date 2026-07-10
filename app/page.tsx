@@ -35,12 +35,36 @@ const CARDS = [
 
 /** Bloques "Sobre mí" (← .feature-info-*). */
 const FEATURES = [
-  { icon: '/assets/img/lnr-leaf.svg', title: 'Natura', text: 'Apasionado de la naturaleza y respetuoso con el medio ambiente.' },
-  { icon: '/assets/img/lnr-heart.svg', title: 'Deporte', text: 'Ex Jugador profesional y amante de la actividad física intensa. Surfer y Biker.' },
-  { icon: '/assets/img/lnr-smile.svg', title: 'Vibes', text: 'Generador de buen ambiente, con la risas siempre por delante.' },
-  { icon: '/assets/img/lnr-briefcase.svg', title: 'Work', text: 'Motivado por aprender nuevas habilidades en el día a día.' },
-  { icon: '/assets/img/lnr-music-note.svg', title: 'Música', text: 'Nunca faltan listas de música. Las canciones son el reflejo del alma.' },
-  { icon: '/assets/img/lnr-bookmark.svg', title: 'Libros', text: 'Amante empedernido de la lectura, siempre buscando nuevos libros.' },
+  {
+    icon: '/assets/img/lnr-leaf.svg',
+    title: 'Natura',
+    text: 'Apasionado de la naturaleza y respetuoso con el medio ambiente.',
+  },
+  {
+    icon: '/assets/img/lnr-heart.svg',
+    title: 'Deporte',
+    text: 'Ex Jugador profesional y amante de la actividad física intensa. Surfer y Biker.',
+  },
+  {
+    icon: '/assets/img/lnr-smile.svg',
+    title: 'Vibes',
+    text: 'Generador de buen ambiente, con la risas siempre por delante.',
+  },
+  {
+    icon: '/assets/img/lnr-briefcase.svg',
+    title: 'Work',
+    text: 'Motivado por aprender nuevas habilidades en el día a día.',
+  },
+  {
+    icon: '/assets/img/lnr-music-note.svg',
+    title: 'Música',
+    text: 'Nunca faltan listas de música. Las canciones son el reflejo del alma.',
+  },
+  {
+    icon: '/assets/img/lnr-bookmark.svg',
+    title: 'Libros',
+    text: 'Amante empedernido de la lectura, siempre buscando nuevos libros.',
+  },
 ];
 
 const REFERENCES: Reference[] = [
@@ -128,8 +152,8 @@ export default function HomePage() {
           <h2 className="heading-4">Qué puedo ofrecer</h2>
           <p className="paragraph">
             Habilidades tales como trabajo en equipo, motivación, creatividad, poder ayudar a los
-            demás desde la humildad...Visión conjunta de administración, ventas, comunicación, lógica
-            de negocio y también programación en los proyectos TIC
+            demás desde la humildad...Visión conjunta de administración, ventas, comunicación,
+            lógica de negocio y también programación en los proyectos TIC
           </p>
           <div className="cards-grid-container">
             {CARDS.map((c) => (
@@ -170,8 +194,9 @@ export default function HomePage() {
                 <strong className="bold-text">Sobre mí</strong>
               </h2>
               <div className="section-description small">
-                El conocerse a si mismo es el primer paso para poder aprender cada día!! Construye la
-                filosofía, induce la actitud ,elige las acciones y los resultados vendrán solos :)
+                El conocerse a si mismo es el primer paso para poder aprender cada día!! Construye
+                la filosofía, induce la actitud ,elige las acciones y los resultados vendrán solos
+                :)
               </div>
             </div>
             {[FEATURES.slice(0, 3), FEATURES.slice(3, 6)].map((rowFeatures, r) => (

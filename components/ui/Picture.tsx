@@ -38,6 +38,9 @@ export function Picture({
   const isRaster = ext === 'png' || ext === 'jpg' || ext === 'jpeg';
 
   const img = (
+    // Uso deliberado de <img> dentro de <picture>: next/image no soporta
+    // <picture> con fallback en export estático (unoptimized). Ver T014.
+    // eslint-disable-next-line @next/next/no-img-element
     <img
       src={src}
       alt={alt}
