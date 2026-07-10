@@ -58,25 +58,25 @@ description: "Task list — Migración del portfolio Webflow a Next.js"
 
 ### Assets (autoalojado)
 
-- [ ] T013 [US1] Descargar los 58 assets + vídeo desde `uploads-ssl.webflow.com` a `public/assets/{img,video}` con nombres legibles (mapa en `data-model.md`)
-- [ ] T014 [US1] Optimizar imágenes a WebP/AVIF (con fallback) mediante script de preprocesado en build (compatible con `output:'export'`)
-- [ ] T015 [P] [US1] Colocar favicon, apple-icon y og-images locales en `public/` (hoy en CDN Webflow)
+- [x] T013 [US1] Descargar los 58 assets + vídeo desde `uploads-ssl.webflow.com` a `public/assets/{img,video}` con nombres legibles (mapa en `data-model.md`)
+- [x] T014 [US1] Optimizar imágenes a WebP/AVIF (con fallback) mediante script de preprocesado en build (compatible con `output:'export'`)
+- [x] T015 [P] [US1] Colocar favicon, apple-icon y og-images locales en `public/` (hoy en CDN Webflow)
 
 ### Widgets sin jQuery
 
-- [ ] T016 [P] [US1] Crear `components/ui/Card.tsx` (tarjetas de la home) + CSS Module
-- [ ] T017 [P] [US1] Crear `components/ui/ProgressBar.tsx` (barras de progreso, animación con IntersectionObserver/CSS)
-- [ ] T018 [P] [US1] Crear `components/ui/ReferencesSlider.tsx` + `ReferenceCard.tsx` (carrusel de referencias accesible; Embla opcional)
+- [x] T016 [P] [US1] Crear `components/ui/Card.tsx` (tarjetas de la home) + CSS Module
+- [x] T017 [P] [US1] Crear `components/ui/ProgressBar.tsx` (barras de progreso, animación con IntersectionObserver/CSS)
+- [x] T018 [P] [US1] Crear `components/ui/ReferencesSlider.tsx` + `ReferenceCard.tsx` (carrusel de referencias accesible; Embla opcional)
 
 ### Migración de páginas estáticas
 
-- [ ] T019 [US1] Migrar Home a `app/page.tsx` (← `legacy/index.html`): hero, cards, features/progress, referencias, con `next/image`
-- [ ] T020 [P] [US1] Migrar `app/trayectoria/page.tsx` (← `trayectoria.html`) + enlace de descarga de CV desde `public/cv/`
-- [ ] T021 [P] [US1] Migrar `app/proyectos/page.tsx` (← `proyectos.html`)
-- [ ] T022 [P] [US1] Migrar `app/libros-recomendados/page.tsx` (← `librosRecomendados.html`)
-- [ ] T023 [P] [US1] Migrar `app/gestion-deportiva/page.tsx` (← `gestionDeportiva.html`)
-- [ ] T024 [P] [US1] Migrar `app/not-found.tsx` (← `error404.html`)
-- [ ] T025 [US1] Verificar paridad visual página a página contra `legacy/` (capturas antes/después) y ausencia de peticiones a Webflow/jQuery (quickstart V1–V3)
+- [x] T019 [US1] Migrar Home a `app/page.tsx` (← `legacy/index.html`): hero, cards, features/progress, referencias, con `next/image`
+- [x] T020 [P] [US1] Migrar `app/trayectoria/page.tsx` (← `trayectoria.html`) + enlace de descarga de CV desde `public/cv/`
+- [x] T021 [P] [US1] Migrar `app/proyectos/page.tsx` (← `proyectos.html`)
+- [x] T022 [P] [US1] Migrar `app/libros-recomendados/page.tsx` (← `librosRecomendados.html`)
+- [x] T023 [P] [US1] Migrar `app/gestion-deportiva/page.tsx` (← `gestionDeportiva.html`)
+- [x] T024 [P] [US1] Migrar `app/not-found.tsx` (← `error404.html`)
+- [x] T025 [US1] Verificar paridad visual página a página contra `legacy/` (capturas antes/después) y ausencia de peticiones a Webflow/jQuery (quickstart V1–V3)
 
 **Checkpoint**: Páginas estáticas y widgets idénticos al actual, assets propios. MVP demostrable.
 
