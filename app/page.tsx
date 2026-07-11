@@ -3,9 +3,8 @@ import { pageMetadata } from '@/lib/seo';
 import { Picture } from '@/components/ui/Picture';
 import { HeroVideo } from '@/components/ui/HeroVideo';
 import { Card } from '@/components/ui/Card';
-import { ProgressBar } from '@/components/ui/ProgressBar';
-import { ReferencesSlider } from '@/components/ui/ReferencesSlider';
-import type { Reference } from '@/components/ui/ReferenceCard';
+import { RecordList, type RecordEntry } from '@/components/ui/RecordList';
+import { QuoteList, type Quote } from '@/components/ui/Quote';
 import styles from './page.module.css';
 
 export const metadata: Metadata = pageMetadata({
@@ -89,24 +88,65 @@ const FEATURES = [
   },
 ];
 
-const REFERENCES: Reference[] = [
+/**
+ * Hoja de récords del relato deporte↔negocio (← trayectoria real). Sustituye a
+ * las barras de progreso porcentuales de "Fortalezas" (FR-006). Años a
+ * confirmar/afinar con el cliente (Assumptions del spec, T033).
+ */
+const RECORDS: RecordEntry[] = [
+  {
+    period: '2012–2018',
+    title: 'Jugador profesional de balonmano',
+    detail: 'Capitán · BM Villa de Aranda',
+    discipline: 'deporte',
+  },
+  {
+    period: '2010–2018',
+    title: 'Grado en Administración y Dirección de Empresas',
+    detail: 'Universidade de Vigo',
+    discipline: 'formacion',
+  },
+  {
+    period: '2019–2020',
+    title: 'Postgrado en desarrollo de software y negocio digital',
+    detail: 'Universidade de Vigo',
+    discipline: 'formacion',
+  },
+  {
+    period: '2022→',
+    title: 'Desarrollador de negocio · Ventas',
+    detail: 'Decathlon',
+    discipline: 'negocio',
+  },
+  {
+    period: 'HOY',
+    title: 'Máster en Gestión empresarial del deporte',
+    detail: 'En curso',
+    discipline: 'formacion',
+  },
+];
+
+/** Cualidades (← barras "Fortalezas"), ahora sin porcentajes inventados. */
+const STRENGTHS = ['Comunicador', 'Proactivo', 'Exigente', 'Open minded'];
+
+const REFERENCES: Quote[] = [
   {
     quote:
-      '"Nunca he conocido a nadie con las ganas de comerse el mundo de Roberto, sin miedo a cometer errores y aprender. Y lo más importante, siempre está abierto a sugerencias para mejorar tanto en el ámbito profesional como en el personal, y eso es algo que no todo el mundo puede y quiere hacer"',
-    author: 'Irene Paz (excompañera de trabajo)',
-    stars: 4,
+      'Nunca he conocido a nadie con las ganas de comerse el mundo de Roberto, sin miedo a cometer errores y aprender. Y lo más importante, siempre está abierto a sugerencias para mejorar tanto en el ámbito profesional como en el personal, y eso es algo que no todo el mundo puede y quiere hacer.',
+    author: 'Irene Paz',
+    role: 'Excompañera de trabajo',
   },
   {
     quote:
-      '"Roberto entre muchas otras cosas es energía, optimismo, orientación a objetivos, capacidad de superación y esfuerzo. Cuando trabaja autónomamente, siempre da el 110%. Dentro de un equipo, conseguirá que ese equipo llegue al 120%"',
-    author: 'Cibrán Ledo (COO at GBTEC Spain&Latam)',
-    stars: 4,
+      'Roberto, entre muchas otras cosas, es energía, optimismo, orientación a objetivos, capacidad de superación y esfuerzo. Cuando trabaja autónomamente, siempre da el 110%. Dentro de un equipo, conseguirá que ese equipo llegue al 120%.',
+    author: 'Cibrán Ledo',
+    role: 'COO at GBTEC Spain&Latam',
   },
   {
     quote:
-      'Cuando conoces a Roberto, enseguida te llama la atención su curiosidad, su inquietud, sus ganas de aprender y mejorar, su atrevimiento y valentía para afrontar los retos propuestos. Pero además, es un contagiador de entusiasmo y energía positiva que siempre tiene una pregunta o un matiz que va a hacer crecer al resto del equipo.',
-    author: 'Quique Domínguez (entrenador)',
-    stars: 4,
+      'Cuando conoces a Roberto, enseguida te llama la atención su curiosidad, su inquietud, sus ganas de aprender y mejorar, su atrevimiento y valentía para afrontar los retos propuestos. Además, es un contagiador de entusiasmo y energía positiva que siempre tiene una pregunta o un matiz que va a hacer crecer al resto del equipo.',
+    author: 'Quique Domínguez',
+    role: 'Entrenador',
   },
 ];
 
@@ -212,20 +252,23 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ===== Fortalezas (reformulado como récords en US3) ===== */}
+      {/* ===== Hoja de récords ===== */}
       <section className={styles.section}>
         <div className={styles.wrap}>
+          <header className={styles.sectionHead}>
+            <p className="eyebrow">Hoja de récords</p>
+            <h2 className={styles.sectionTitle}>Del parqué a la dirección</h2>
+          </header>
+          <RecordList entries={RECORDS} />
           <div className={styles.strengths}>
-            <header className={styles.sectionHead}>
-              <p className="eyebrow">Perfil</p>
-              <h2 className={styles.sectionTitle}>Fortalezas</h2>
-            </header>
-            <div className={styles.bars}>
-              <ProgressBar label="Comunicador" width={75} display="85%" />
-              <ProgressBar label="Proactivo" width={90} />
-              <ProgressBar label="Exigente" width={100} />
-              <ProgressBar label="Open Minded" width={95} />
-            </div>
+            <p className={styles.strengthsLabel}>Cualidades</p>
+            <ul className={styles.chips}>
+              {STRENGTHS.map((s) => (
+                <li key={s} className={styles.chip}>
+                  {s}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
@@ -253,14 +296,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ===== Referencias (reformulado como citas editoriales en US3) ===== */}
+      {/* ===== Referencias (citas editoriales, sin estrellas) ===== */}
       <section className={styles.section}>
         <div className={styles.wrap}>
           <header className={styles.sectionHead}>
             <p className="eyebrow">Referencias</p>
             <h2 className={styles.sectionTitle}>¿Qué piensan los demás?</h2>
           </header>
-          <ReferencesSlider references={REFERENCES} />
+          <QuoteList quotes={REFERENCES} />
         </div>
       </section>
     </>
