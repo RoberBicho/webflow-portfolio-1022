@@ -1,38 +1,148 @@
 /* ==========================================================================
-   globals.css — Design tokens + base heredada de Webflow (portada fielmente)
-   Fuente de verdad de valores: legacy/style.css. Ver
-   specs/001-webflow-nextjs-migration/data-model.md (Entity: DesignToken).
+   globals.css — Sistema de diseño «del parqué a la dirección» (feature 002)
+   Fuente de verdad de tokens. Los componentes se estilan SOLO vía var(--*).
+   Valores aprobados en specs/002-visual-redesign/contracts/design-tokens.md.
    ========================================================================== */
 
-/* ---------- Design tokens (extraídos literalmente de legacy/style.css) ---------- */
+/* ==========================================================================
+   1. TOKENS — Tema claro (:root)
+   ========================================================================== */
 :root {
-  /* Color */
-  --color-page-bg: #424549; /* body background del sitio (oscuro) */
-  --color-surface: #fff;
-  --color-text: #333;
-  --color-accent: #1f6fff; /* enlaces, h3, botón primario */
-  --color-accent-hover: #000;
-  --color-cta: #da485a; /* botón "¿Hablamos?" */
-  --color-nav-text: #4e3e40;
-  --color-border: #e2e2e2;
+  /* ---- Color: superficies e ink ---- */
+  --color-paper: #fbfaf7; /* fondo base (off-white cálido) */
+  --color-paper-2: #f2efe8; /* superficie de tarjeta */
+  --color-paper-3: #eae6dc; /* superficie hundida */
+  --color-ink: #1a1815; /* texto principal (casi-negro cálido) */
+  --color-ink-2: #57524a; /* texto secundario (slate cálido) */
+  --color-ink-3: #8a857a; /* meta / captions (uso decorativo/grande) */
+  --color-line: #e2ddd1; /* hairlines / bordes */
 
-  /* Tipografía */
-  --font-body: var(--font-source-sans), 'Source Sans Pro', sans-serif;
-  --font-heading: var(--font-montserrat), 'Montserrat', sans-serif;
-  --font-size-base: 15px;
-  --line-height-base: 23px;
+  /* ---- Color: acento y petróleo ---- */
+  --color-accent: #b4601c; /* acento único de marca (ámbar de resina) */
+  --color-accent-soft: #f3e4d2; /* fondos suaves de acento */
+  --color-link: #a85a18; /* acento afinado a AA para texto de enlace */
+  --color-deep: #133c3a; /* bloques oscuros (petróleo) */
+  --color-on-deep: #ede9e0; /* texto sobre petróleo */
+  --color-on-deep-2: #b7bdb2; /* texto secundario sobre petróleo */
 
-  /* Layout */
-  --container-max: 940px;
-  --container-max-991: 728px;
+  /* ---- Tipografía: familias (roles) → mapean las variables de next/font ---- */
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-editorial: var(--font-fraunces), Georgia, 'Times New Roman', serif;
+  --font-body: var(--font-source), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, 'SFMono-Regular', monospace;
 
-  /* Breakpoints (referencia — 15 media queries del original: 991/767/479) */
-  --bp-tablet: 991px;
-  --bp-mobile-l: 767px;
-  --bp-mobile-s: 479px;
+  /* ---- Tipografía: escala fluida (clamp) ---- */
+  --fs-display: clamp(44px, 8vw, 108px);
+  --fs-h1: clamp(34px, 5vw, 60px);
+  --fs-h2: clamp(26px, 3.6vw, 40px);
+  --fs-h3: clamp(21px, 2.4vw, 28px);
+  --fs-lede: clamp(19px, 2.2vw, 23px);
+  --fs-body: clamp(16px, 1.1vw, 17px);
+  --fs-small: 14px;
+  --fs-utility: 12.5px;
+
+  --lh-tight: 1.04;
+  --lh-heading: 1.14;
+  --lh-body: 1.62;
+
+  --measure: 65ch; /* ancho de línea objetivo del cuerpo */
+  --tracking-utility: 0.14em; /* versalitas / etiquetas mono */
+
+  /* ---- Espaciado ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --content-max: 1160px;
+  --prose-max: 68ch;
+
+  /* ---- Radio ---- */
+  --radius-sm: 8px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+
+  /* ---- Sombra ---- */
+  --shadow-sm: 0 1px 2px rgb(26 24 21 / 0.05);
+  --shadow-lift: 0 18px 40px -24px rgb(26 24 21 / 0.32);
+
+  /* ---- Movimiento ---- */
+  --motion-fast: 160ms;
+  --motion-mid: 240ms;
+  --motion-reveal: 520ms;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  color-scheme: light;
 }
 
-/* ---------- Reset moderno mínimo (reemplaza el base de Webflow/IE) ---------- */
+/* ==========================================================================
+   2. TOKENS — Tema oscuro
+   Se aplica por preferencia del SO y por conmutador (data-theme). Los
+   componentes NUNCA declaran color literal dentro de estos bloques.
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: #121513;
+    --color-paper-2: #1a1e1b;
+    --color-paper-3: #232825;
+    --color-ink: #f1eee6;
+    --color-ink-2: #aba79c;
+    --color-ink-3: #7e7a70;
+    --color-line: #2b302c;
+    --color-accent: #e19446;
+    --color-accent-soft: #33261a;
+    --color-link: #e19446;
+    --color-deep: #0c2726;
+    --color-on-deep: #e7e3da;
+    --color-on-deep-2: #a7ada2;
+    color-scheme: dark;
+  }
+}
+
+/* Conmutador explícito: gana sobre la media query en ambos sentidos. */
+:root[data-theme='dark'] {
+  --color-paper: #121513;
+  --color-paper-2: #1a1e1b;
+  --color-paper-3: #232825;
+  --color-ink: #f1eee6;
+  --color-ink-2: #aba79c;
+  --color-ink-3: #7e7a70;
+  --color-line: #2b302c;
+  --color-accent: #e19446;
+  --color-accent-soft: #33261a;
+  --color-link: #e19446;
+  --color-deep: #0c2726;
+  --color-on-deep: #e7e3da;
+  --color-on-deep-2: #a7ada2;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --color-paper: #fbfaf7;
+  --color-paper-2: #f2efe8;
+  --color-paper-3: #eae6dc;
+  --color-ink: #1a1815;
+  --color-ink-2: #57524a;
+  --color-ink-3: #8a857a;
+  --color-line: #e2ddd1;
+  --color-accent: #b4601c;
+  --color-accent-soft: #f3e4d2;
+  --color-link: #a85a18;
+  --color-deep: #133c3a;
+  --color-on-deep: #ede9e0;
+  --color-on-deep-2: #b7bdb2;
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   3. RESET mínimo moderno
+   ========================================================================== */
 *,
 *::before,
 *::after {
@@ -41,200 +151,199 @@
 
 html {
   height: 100%;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   min-height: 100%;
-  background-color: var(--color-page-bg);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
   font-family: var(--font-body);
-  font-size: var(--font-size-base);
-  line-height: var(--line-height-base);
-  color: var(--color-text);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden; /* garantía anti scroll-horizontal del body (FR-014) */
 }
 
-img {
-  display: inline-block;
+img,
+picture,
+video {
+  display: block;
   max-width: 100%;
-  vertical-align: middle;
-  border-radius: 3px;
+  height: auto;
 }
 
-/* ---------- Tipografía heredada (valores del sitio actual) ---------- */
+/* ==========================================================================
+   4. TIPOGRAFÍA base por rol
+   ========================================================================== */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-heading);
+  font-family: var(--font-display);
+  color: var(--color-ink);
+  line-height: var(--lh-heading);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0 0 var(--space-4);
+  text-wrap: balance;
 }
 
 h1 {
-  margin-top: 0;
-  margin-bottom: 20px;
-  font-size: 38px;
-  line-height: 44px;
-  font-weight: 700;
+  font-size: var(--fs-h1);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.025em;
+  font-weight: 800;
 }
 
 h2 {
-  margin: 20px 0;
-  font-size: 29px;
-  line-height: 36px;
-  font-weight: 400;
+  font-size: var(--fs-h2);
+  letter-spacing: -0.02em;
 }
 
 h3 {
-  margin-top: 20px;
-  margin-bottom: 10px;
-  color: var(--color-accent);
-  font-size: 24px;
-  line-height: 30px;
+  font-size: var(--fs-h3);
 }
 
 h4 {
-  margin: 10px 0;
-  font-size: 17px;
-  line-height: 24px;
-  font-weight: 700;
+  font-size: var(--fs-lede);
+  font-weight: 600;
 }
 
-h5 {
-  margin: 10px 0;
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 700;
-}
-
+h5,
 h6 {
-  margin: 10px 0;
-  font-size: 15px;
-  line-height: 18px;
-  font-weight: 700;
+  font-size: var(--fs-body);
+  font-weight: 600;
 }
 
 p {
-  margin-bottom: 15px;
+  margin: 0 0 var(--space-4);
+  max-width: var(--measure);
 }
 
 a {
-  color: var(--color-accent);
+  color: var(--color-link);
   text-decoration: underline;
+  text-underline-offset: 0.16em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--color-link) 45%, transparent);
+  transition: text-decoration-color var(--motion-fast) var(--ease),
+    color var(--motion-fast) var(--ease);
 }
 
 a:hover {
-  color: var(--color-accent-hover);
+  text-decoration-color: var(--color-link);
+}
+
+strong,
+b {
+  font-weight: 700;
+}
+
+ul,
+ol {
+  padding-left: 1.2em;
+  max-width: var(--measure);
 }
 
 li {
-  margin-bottom: -3px;
-  padding-left: 8px;
+  margin-bottom: var(--space-2);
 }
 
 blockquote {
-  margin-bottom: 30px;
-  padding: 0 20px;
-  border-left: 5px solid var(--color-border);
-  font-size: 20px;
-  line-height: 29px;
+  font-family: var(--font-editorial);
+  font-size: var(--fs-lede);
+  line-height: 1.42;
+  font-style: italic;
+  color: var(--color-ink);
+  margin: var(--space-6) 0;
+  padding-left: var(--space-5);
+  border-left: 3px solid var(--color-accent);
 }
 
-/* ---------- Sistema grid (portado de Webflow para paridad del marcado) ----------
-   Las primitivas Container/Row/Col (components/layout) emiten estas clases.
-   Equivale a la grid `w-container / w-row / w-col` original. */
+code,
+kbd,
+samp {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  margin: var(--space-7) 0;
+}
+
+/* Utilidades tipográficas reutilizables (rol utility / editorial) */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-utility);
+  font-weight: 500;
+  letter-spacing: var(--tracking-utility);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.lede {
+  font-size: var(--fs-lede);
+  line-height: 1.5;
+  color: var(--color-ink-2);
+  max-width: 58ch;
+}
+
+.editorial {
+  font-family: var(--font-editorial);
+}
+
+/* ==========================================================================
+   5. FOCO visible global (FR-010)
+   ========================================================================== */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Quitar outline sólo cuando NO es navegación por teclado */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ==========================================================================
+   6. GRID legacy (transitorio — se retira en US2, research R3)
+   ========================================================================== */
 .container {
   margin-left: auto;
   margin-right: auto;
-  max-width: var(--container-max);
-  padding-left: 10px;
-  padding-right: 10px;
+  max-width: var(--content-max);
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
 }
 
 .row {
   display: flex;
   flex-wrap: wrap;
-  margin-left: -10px;
-  margin-right: -10px;
+  gap: var(--space-5);
 }
 
 .col {
   position: relative;
-  width: 100%;
-  min-height: 1px;
-  padding-left: 10px;
-  padding-right: 10px;
+  flex: 1 1 0;
+  min-width: 0;
 }
 
-.col-1 {
-  flex: 0 0 8.33333333%;
-  max-width: 8.33333333%;
-}
-.col-2 {
-  flex: 0 0 16.66666667%;
-  max-width: 16.66666667%;
-}
-.col-3 {
-  flex: 0 0 25%;
-  max-width: 25%;
-}
-.col-4 {
-  flex: 0 0 33.33333333%;
-  max-width: 33.33333333%;
-}
-.col-5 {
-  flex: 0 0 41.66666667%;
-  max-width: 41.66666667%;
-}
-.col-6 {
-  flex: 0 0 50%;
-  max-width: 50%;
-}
-.col-7 {
-  flex: 0 0 58.33333333%;
-  max-width: 58.33333333%;
-}
-.col-8 {
-  flex: 0 0 66.66666667%;
-  max-width: 66.66666667%;
-}
-.col-9 {
-  flex: 0 0 75%;
-  max-width: 75%;
-}
-.col-10 {
-  flex: 0 0 83.33333333%;
-  max-width: 83.33333333%;
-}
-.col-11 {
-  flex: 0 0 91.66666667%;
-  max-width: 91.66666667%;
-}
-.col-12 {
-  flex: 0 0 100%;
-  max-width: 100%;
+[class*='col-'] {
+  min-width: 0;
 }
 
-/* Tablet: container 728px (regla del original @max-width:991px) */
-@media screen and (max-width: 991px) {
-  .container {
-    max-width: var(--container-max-991);
-  }
-}
-
-/* Móvil: las columnas apilan a 100% (comportamiento por defecto de Webflow) */
-@media screen and (max-width: 767px) {
-  .container {
-    max-width: none;
-  }
-  [class*='col-'] {
-    flex: 0 0 100%;
-    max-width: 100%;
-  }
-}
-
-/* ---------- Accesibilidad ---------- */
+/* ==========================================================================
+   7. Accesibilidad utilitaria
+   ========================================================================== */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -247,6 +356,26 @@ blockquote {
   border: 0;
 }
 
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -60px;
+  z-index: 100;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  transition: top var(--motion-fast) var(--ease);
+}
+
+.skip-link:focus {
+  top: var(--space-4);
+}
+
+/* ==========================================================================
+   8. MOVIMIENTO reducido — anula toda animación no esencial (FR-009)
+   Refinado en US4 para Reveal / StatFigure / carga del hero.
+   ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
-import { montserrat, sourceSans } from './fonts';
+import { display, editorial, body, mono } from './fonts';
 import { Nav } from '@/components/layout/Nav';
 import { Footer } from '@/components/layout/Footer';
 import { CookieConsent } from '@/components/analytics/CookieConsent';
@@ -38,7 +38,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${montserrat.variable} ${sourceSans.variable}`}>
+    <html
+      lang="es"
+      className={`${display.variable} ${editorial.variable} ${body.variable} ${mono.variable}`}
+    >
       <head>
         {/*
           Google Consent Mode — estado por defecto DENEGADO antes de cargar GTM.

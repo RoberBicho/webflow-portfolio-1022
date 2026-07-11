@@ -16,7 +16,11 @@ Sitio web personal / portfolio de **Roberto Sánchez** (desarrollador de negocio
 - **Next.js 15 App Router** con `output: 'export'` → genera un sitio **100 % estático** en `out/`, desplegable en cualquier hosting de estáticos.
 - **TypeScript** + **React 19**. Componentes de UI propios (sin jQuery, WebFont loader, Finsweet ni el runtime de Webflow).
 - **Imágenes autoalojadas** en `public/assets/`. Como el optimizador on-demand de Next no existe en export estático, se **preoptimizan a WebP/AVIF en build** (`scripts/optimize-images.mjs`, `sharp`) y se sirven con `images.unoptimized: true`.
-- **Fuentes autoalojadas** vía `next/font` (`app/fonts.ts`).
+- **Fuentes autoalojadas** vía `next/font` (`app/fonts.ts`), sin CDN de fuentes en runtime. Sistema tipográfico de cuatro roles del rediseño 002 «del parqué a la dirección»:
+  - **Display** (titulares): _Archivo_ — grotesca de peso alto (600/700/800). Variable `--font-display`.
+  - **Editorial** (citas, cifras, frases): _Fraunces_ — serif moderna con itálica (400/500/600, normal+italic). Variable `--font-editorial`.
+  - **Cuerpo** (~65ch): _Source Sans 3_ — humanista legible, reutilizada de la migración 001. Variable `--font-body`.
+  - **Utilidad** (etiquetas/metadatos): _IBM Plex Mono_ — monospace en versalitas (400/500). Variable `--font-mono`.
 - **Blog en MDX**: cada artículo es un archivo en `content/blog/`. Añadir un artículo = crear un `.mdx`; no se tocan plantillas.
 - **Analítica con consentimiento**: GTM (`GTM-5BSMRQG`) cargado condicionado al consentimiento propio (Google Consent Mode), reemplazando Finsweet.
 
