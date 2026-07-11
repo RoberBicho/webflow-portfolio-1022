@@ -124,10 +124,10 @@ description: "Task list — Migración del portfolio Webflow a Next.js"
 
 **Independent Test**: GTM registra pageview con cookies aceptadas; aviso de cookies aparece y gobierna la analítica; formulario Typeform envía.
 
-- [ ] T040 [US4] Integrar GTM `GTM-5BSMRQG` vía `@next/third-parties/google` en `app/layout.tsx`
-- [ ] T041 [US4] Crear `components/analytics/CookieConsent.tsx` (consentimiento propio + Google Consent Mode; carga de GTM condicionada), reemplazando Finsweet
-- [ ] T042 [P] [US4] Integrar el formulario Typeform (`F6NDrINa`) donde corresponde (embed `@typeform/embed-react` o enlace)
-- [ ] T043 [US4] Verificar analítica, consentimiento y envío de formulario (quickstart V7)
+- [x] T040 [US4] Integrar GTM `GTM-5BSMRQG` vía `@next/third-parties/google` en `app/layout.tsx` — carga condicionada al consentimiento; script `consent-default` (denegado) en `<head>` antes de GTM
+- [x] T041 [US4] Crear `components/analytics/CookieConsent.tsx` (consentimiento propio + Google Consent Mode; carga de GTM condicionada), reemplazando Finsweet — decisión persistida en localStorage, `consent update` al aceptar/rechazar
+- [x] T042 [P] [US4] Integrar el formulario Typeform (`F6NDrINa`) donde corresponde — enlace directo "¿Hablamos?" en `Nav.tsx` (paridad con legacy, que usaba enlace)
+- [x] T043 [US4] Verificar analítica, consentimiento y envío de formulario (quickstart V7) — build OK; el HTML exportado inyecta `consent-default` y **no** carga GTM sin aceptación (0 refs a `GTM-5BSMRQG` en `out/`); pageview con cookies aceptadas se comprueba en runtime tras desplegar (T048)
 
 **Checkpoint**: Integraciones operativas sin jQuery/Finsweet/authpack.
 

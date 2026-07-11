@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import { montserrat, sourceSans } from './fonts';
 import { Nav } from '@/components/layout/Nav';
 import { Footer } from '@/components/layout/Footer';
+import { CookieConsent } from '@/components/analytics/CookieConsent';
 import './globals.css';
 import './legacy-ui.css';
 
@@ -37,12 +39,32 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className={`${montserrat.variable} ${sourceSans.variable}`}>
+      <head>
+        {/*
+          Google Consent Mode — estado por defecto DENEGADO antes de cargar GTM.
+          Garantiza que ninguna cookie de analítica/publicidad se active hasta que
+          el usuario acepte en `CookieConsent`, que emitirá el `consent update`.
+        */}
+        <Script id="consent-default" strategy="beforeInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            window.gtag = gtag;
+            gtag('consent', 'default', {
+              analytics_storage: 'denied',
+              ad_storage: 'denied',
+              ad_user_data: 'denied',
+              ad_personalization: 'denied'
+            });
+          `}
+        </Script>
+      </head>
       <body>
-        {/* Slot GTM — se integra en US4 (T040) vía @next/third-parties */}
         <Nav />
         <main>{children}</main>
         <Footer />
-        {/* Slot CookieConsent — se integra en US4 (T041) */}
+        {/* Consentimiento propio + carga condicionada de GTM (US4: T040/T041). */}
+        <CookieConsent />
       </body>
     </html>
   );
