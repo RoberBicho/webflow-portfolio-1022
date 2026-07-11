@@ -55,6 +55,17 @@ MAP=$(cat <<'EOF'
 61881f4cf960103394b1a4bb_las-herramientas-tecnologicas-mas-consultadas-en-febrero.jpg|assets/img/gd-herramientas-tecnologicas.jpg
 61881f7e2c898c01adf4766b_marketing-digital-todo-lo-que-debes-saber_960x502_crop_center.png|assets/img/gd-marketing-digital.png
 61881fea14b638bd3fb40a2a_1-25-696x528.jpg|assets/img/gd-1-25.jpg
+6161cf82cbdf1d646cc573d5_Mesa%20de%20trabajo%201sports.png|assets/img/blog-header-deportivo.png
+626eb44afbea867ddd3f03f5_61dd43d9ad4d57624a80a3ad_McFarland.jpg|assets/img/blog-balance-competitivo.jpg
+626eb48be402f5e13b0f5453_61b798cb6812cf050021339a_coreograf%C3%ADa-ol%C3%ADmpica.jpg|assets/img/blog-experiencia-deportiva.jpg
+626eb4aae6db3aa58bcd2222_619166a0ea8005fef15c94b9_images.png|assets/img/blog-modelos-organizacion.png
+626eb4d12bdea1e9475872f6_618aef6d7ddc042079f6d3fa_gestion-deportiva-photo.jpg|assets/img/blog-profesionalizacion.jpg
+626eb3fdab93d7828b804ccb_623c8bd8bc4b653af9b8ff00_transformacion-digital-de-las-empresas-y-pymes.jpg|assets/img/blog-transformacion-digital.jpg
+626d9abbe27fa3491dec88eb_webflowdest.jpg|assets/img/blog-webflow-netlify.jpg
+61520d916c0f06e491202094_Photo-5.jpg|assets/img/blog-header-marketing.jpg
+626ec4b25a3abffe8a7145e0_61928bfb524cfd48a10fd248_Modelo%2520Americano.png|assets/img/modelos-modelo-americano.png
+626ec4b2371d05e1a0368068_61926bcda46a315193109a7b_photo_2021-11-15_15-15-40.jpeg|assets/img/modelos-foto-1.jpeg
+626ec4b2e6db3a57ebcd95fb_61926bea717a41ba7e170520_photo_2021-11-15_15-15-41.jpeg|assets/img/modelos-foto-2.jpeg
 EOF
 )
 

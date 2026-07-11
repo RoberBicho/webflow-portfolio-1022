@@ -105,14 +105,14 @@ description: "Task list — Migración del portfolio Webflow a Next.js"
 
 **Independent Test**: Crear un MDX nuevo con frontmatter válido → aparece publicado, con SEO y en el índice de su categoría, sin tocar plantillas.
 
-- [ ] T032 [US3] Implementar `lib/posts.ts` (`getAllPosts`, `getPostsByCategory`, `getPostBySlug`) con validación del frontmatter según `contracts/blog-frontmatter.schema.md`
-- [ ] T033 [US3] Crear `components/mdx/MDXComponents.tsx` (estilos de artículo en paridad con legacy) y `app/blog/[slug]/page.tsx` (`generateStaticParams` + `generateMetadata`)
-- [ ] T034 [P] [US3] Convertir a MDX los artículos deportivos: `balance-competitivo`, `deporte-como-experiencia-deportiva`, `modelos-de-organizacion-deportiva` en `content/blog/`
-- [ ] T035 [P] [US3] Convertir a MDX `profesionalizacion-del-deporte` y `transformacion-digital-en-el-deporte`, **diferenciando o consolidando** su metadata duplicada (FR-013)
-- [ ] T036 [P] [US3] Convertir a MDX el artículo de marketing `publicar-webflow-en-netlify` (← `webflow-netlify.html`, `category: marketing`)
-- [ ] T037 [US3] Migrar índice `app/blog/page.tsx` (← `blog.html`) listando `getPostsByCategory('deportivo')`
-- [ ] T038 [US3] Migrar índice `app/marketing/page.tsx` (← `marketing.html`) listando `getPostsByCategory('marketing')`
-- [ ] T039 [US3] Verificar: artículos con paridad visual, índices correctos, y alta de un MDX de prueba (quickstart V6)
+- [x] T032 [US3] Implementar `lib/posts.ts` (`getAllPosts`, `getPostsByCategory`, `getPostBySlug`) con validación del frontmatter según `contracts/blog-frontmatter.schema.md`
+- [x] T033 [US3] Crear `components/mdx/MDXComponents.tsx` (estilos de artículo en paridad con legacy) y `app/blog/[slug]/page.tsx` (`generateStaticParams` + `generateMetadata`)
+- [x] T034 [P] [US3] Convertir a MDX los artículos deportivos: `balance-competitivo`, `deporte-como-experiencia-deportiva`, `modelos-de-organizacion-deportiva` en `content/blog/`
+- [x] T035 [P] [US3] Convertir a MDX `profesionalizacion-del-deporte` y `transformacion-digital-en-el-deporte`, **diferenciando o consolidando** su metadata duplicada (FR-013) — se diferencian (títulos/descripciones distintos)
+- [x] T036 [P] [US3] Convertir a MDX el artículo de marketing `publicar-webflow-en-netlify` (← `webflow-netlify.html`, `category: marketing`)
+- [x] T037 [US3] Migrar índice `app/blog/page.tsx` (← `blog.html`) listando `getPostsByCategory('deportivo')`
+- [x] T038 [US3] Migrar índice `app/marketing/page.tsx` (← `marketing.html`) listando `getPostsByCategory('marketing')`
+- [x] T039 [US3] Verificar: artículos con paridad visual, índices correctos, y alta de un MDX de prueba (quickstart V6) — build OK, sin peticiones a Webflow, imágenes de contenido autoalojadas, alta de MDX de prueba verificada
 
 **Checkpoint**: Blog renderizado, indexado por categoría y editable con un solo archivo.
 
