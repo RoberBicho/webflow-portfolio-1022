@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/trayectoria.html", "destination": "/trayectoria", "permanent": true },
+    { "source": "/proyectos.html", "destination": "/proyectos", "permanent": true },
+    { "source": "/librosRecomendados.html", "destination": "/libros-recomendados", "permanent": true },
+    { "source": "/gestionDeportiva.html", "destination": "/gestion-deportiva", "permanent": true },
+    { "source": "/blog.html", "destination": "/blog", "permanent": true },
+    { "source": "/marketing.html", "destination": "/marketing", "permanent": true },
+    { "source": "/error404.html", "destination": "/404", "permanent": true },
+    { "source": "/balance-competitivo.html", "destination": "/blog/balance-competitivo", "permanent": true },
+    { "source": "/deporte-como-experiencia-deportiva.html", "destination": "/blog/deporte-como-experiencia-deportiva", "permanent": true },
+    { "source": "/modelos-de-organizacion-deportiva.html", "destination": "/blog/modelos-de-organizacion-deportiva", "permanent": true },
+    { "source": "/gestion-deportiva-profesionalizacion-deporte.html", "destination": "/blog/profesionalizacion-del-deporte", "permanent": true },
+    { "source": "/transformacion-digital-en-el-deporte.html", "destination": "/blog/transformacion-digital-en-el-deporte", "permanent": true },
+    { "source": "/webflow-netlify.html", "destination": "/blog/publicar-webflow-en-netlify", "permanent": true }
+  ]
+}

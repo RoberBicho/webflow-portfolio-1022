@@ -1,6 +1,15 @@
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { Container } from '@/components/layout/Container';
 import { Picture } from '@/components/ui/Picture';
 import { Tabs, type TabItem } from '@/components/ui/Tabs';
+
+export const metadata: Metadata = pageMetadata({
+  title: 'Libros recomendados',
+  description:
+    'Lecturas recomendadas de crecimiento personal, coaching, negocio y deporte.',
+  path: '/libros-recomendados',
+});
 
 type Book = { img: string; text: string };
 

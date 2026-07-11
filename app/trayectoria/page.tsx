@@ -1,6 +1,15 @@
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { Container } from '@/components/layout/Container';
 import { Tabs, type TabItem } from '@/components/ui/Tabs';
 import { Fragment } from 'react';
+
+export const metadata: Metadata = pageMetadata({
+  title: 'Trayectoria',
+  description:
+    'Trayectoria profesional y carta de presentación de Roberto Sánchez, con descarga de CV.',
+  path: '/trayectoria',
+});
 
 const CV_URL = '/cv/roberto-sanchez-cv.pdf';
 

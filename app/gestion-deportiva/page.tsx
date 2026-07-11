@@ -1,6 +1,15 @@
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { Container } from '@/components/layout/Container';
 import { Picture } from '@/components/ui/Picture';
 import type { ReactNode } from 'react';
+
+export const metadata: Metadata = pageMetadata({
+  title: 'Metodología deportiva',
+  description:
+    'Metodología customer-centric de gestión empresarial aplicada al deporte.',
+  path: '/gestion-deportiva',
+});
 
 type Item = { text: string; className: string };
 type Section = {

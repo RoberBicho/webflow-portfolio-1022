@@ -1,5 +1,14 @@
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { Container } from '@/components/layout/Container';
 import { Picture } from '@/components/ui/Picture';
+
+export const metadata: Metadata = pageMetadata({
+  title: 'Proyectos',
+  description:
+    'Proyectos de software en Git; desarrollo frontend y backend (Angular, Node.js, GraphQL).',
+  path: '/proyectos',
+});
 
 const YOUTUBE_URL = 'https://www.youtube.com/watch?v=RfRY019oOBU&t=2s';
 

@@ -1,4 +1,14 @@
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { Container } from '@/components/layout/Container';
+
+export const metadata: Metadata = pageMetadata({
+  title: 'Roberto Sanchez Portfolio',
+  description:
+    'This is Roberto Sánchez. Desarrollador de negocio y ex-jugador de balonmano. Libros recomendados, entradas de blog deportivo y marketing.',
+  path: '/',
+  absoluteTitle: true,
+});
 import { Row } from '@/components/layout/Row';
 import { Col } from '@/components/layout/Col';
 import { Picture } from '@/components/ui/Picture';

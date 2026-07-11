@@ -88,12 +88,12 @@ description: "Task list — Migración del portfolio Webflow a Next.js"
 
 **Independent Test**: `curl -I` de cada URL antigua → 301 correcto; código fuente servido con title/description/OG equivalentes; `/sitemap.xml` y `/robots.txt` presentes.
 
-- [ ] T026 [P] [US2] Añadir `export const metadata` a cada página estática según `contracts/page-metadata.md` (paridad con legacy)
-- [ ] T027 [US2] Configurar `redirects()` en `next.config.mjs` con las 14 filas de `contracts/routes.md` (`permanent: true`, sensibles a mayúsculas)
-- [ ] T028 [US2] Generar el fichero de redirecciones nativo del hosting (`public/_redirects` para Netlify o `vercel.json`) por usar export estático
-- [ ] T029 [P] [US2] Crear `app/sitemap.ts` (rutas estáticas + artículos, base `https://www.robertosfweb.es`)
-- [ ] T030 [P] [US2] Crear `app/robots.ts` (allow + referencia a sitemap)
-- [ ] T031 [US2] Verificar redirects, metadata servida y sitemap/robots (quickstart V4–V5)
+- [x] T026 [P] [US2] Añadir `export const metadata` a cada página estática según `contracts/page-metadata.md` (paridad con legacy)
+- [x] T027 [US2] Configurar `redirects()` en `next.config.mjs` con las 14 filas de `contracts/routes.md` (`permanent: true`, sensibles a mayúsculas)
+- [x] T028 [US2] Generar el fichero de redirecciones nativo del hosting (`public/_redirects` para Netlify y `vercel.json`) por usar export estático
+- [x] T029 [P] [US2] Crear `app/sitemap.ts` (rutas estáticas + artículos, base `https://www.robertosfweb.es`)
+- [x] T030 [P] [US2] Crear `app/robots.ts` (allow + referencia a sitemap)
+- [x] T031 [US2] Verificar redirects, metadata servida y sitemap/robots (quickstart V4–V5) — metadata/canonical/OG, `sitemap.xml` y `robots.txt` verificados en el build; el 301 con `curl -I` (V4) se comprueba tras desplegar (T048)
 
 **Checkpoint**: URLs antiguas redirigen 301; SEO en paridad. (Metadata de artículos se completa en US3.)
 
