@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { pageMetadata } from '@/lib/seo';
 import { Container } from '@/components/layout/Container';
 import { PageHero } from '@/components/ui/PageHero';
+import { Reveal } from '@/components/ui/Reveal';
 import { getPostsByCategory } from '@/lib/posts';
 import styles from '../blog/blog.module.css';
 
@@ -39,7 +40,7 @@ export default function MarketingIndexPage() {
 
       <section className={styles.section}>
         <Container>
-          <div className={styles.list}>
+          <Reveal className={styles.list}>
             {posts.map(({ frontmatter: fm }) => (
               <article key={fm.slug} className={styles.card}>
                 <Link
@@ -62,7 +63,7 @@ export default function MarketingIndexPage() {
                 </div>
               </article>
             ))}
-          </div>
+          </Reveal>
         </Container>
       </section>
     </>

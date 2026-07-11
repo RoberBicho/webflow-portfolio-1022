@@ -357,8 +357,30 @@ hr {
 }
 
 /* ==========================================================================
-   8. MOVIMIENTO reducido — anula toda animación no esencial (FR-009)
-   Refinado en US4 para Reveal / StatFigure / carga del hero.
+   8. REVELADOS al scroll (Reveal) — sistema 002
+   El estado inicial oculto SÓLO se aplica con JS (`html.js`) y sin movimiento
+   reducido, de modo que sin JS o con `prefers-reduced-motion` el contenido está
+   siempre visible (research R4, FR-009).
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity var(--motion-reveal) var(--ease),
+      transform var(--motion-reveal) var(--ease);
+    will-change: opacity, transform;
+  }
+
+  html.js .reveal.reveal--in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   9. MOVIMIENTO reducido — anula toda animación no esencial (FR-009)
+   Cubre Reveal, StatFigure y la carga del hero mostrando el estado final.
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   *,

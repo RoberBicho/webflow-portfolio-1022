@@ -22,6 +22,45 @@
 }
 
 /* ---------- Hero ---------- */
+/* Momento orquestado de carga: entrada escalonada, una sola vez (US4, T037).
+   Sólo con JS y sin movimiento reducido; si no, el contenido aparece estático. */
+@media (prefers-reduced-motion: no-preference) {
+  :global(html.js) .heroEyebrow,
+  :global(html.js) .heroTitle,
+  :global(html.js) .heroRoles,
+  :global(html.js) .heroLede,
+  :global(html.js) .heroFigures,
+  :global(html.js) .heroActions {
+    animation: heroIn var(--motion-reveal) var(--ease) both;
+  }
+  :global(html.js) .heroTitle {
+    animation-delay: 70ms;
+  }
+  :global(html.js) .heroRoles {
+    animation-delay: 140ms;
+  }
+  :global(html.js) .heroLede {
+    animation-delay: 210ms;
+  }
+  :global(html.js) .heroFigures {
+    animation-delay: 280ms;
+  }
+  :global(html.js) .heroActions {
+    animation-delay: 350ms;
+  }
+}
+
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .heroEyebrow {
   color: var(--color-accent);
 }
@@ -76,35 +115,6 @@
   flex-wrap: wrap;
   gap: var(--space-7);
   margin-bottom: var(--space-7);
-}
-
-.figure {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-
-.figureValue {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(34px, 5vw, 54px);
-  line-height: 1;
-  color: var(--color-accent);
-  letter-spacing: -0.02em;
-}
-
-.figureSuffix {
-  font-size: 0.55em;
-  margin-left: 2px;
-}
-
-.figureLabel {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--color-on-deep-2);
-  max-width: 22ch;
 }
 
 .heroActions {

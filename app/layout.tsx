@@ -43,6 +43,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <head>
         {/*
+          Anti-flash: marca `html.js` (arma los revelados de scroll sólo con JS,
+          research R4) y aplica el tema guardado en localStorage antes del primer
+          pintado para evitar parpadeo (US4, T042). Debe ir lo más arriba posible.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light'){d.setAttribute('data-theme',t);}}catch(e){}})();`,
+          }}
+        />
+        {/*
           Google Consent Mode — estado por defecto DENEGADO antes de cargar GTM.
           Garantiza que ninguna cookie de analítica/publicidad se active hasta que
           el usuario acepte en `CookieConsent`, que emitirá el `consent update`.

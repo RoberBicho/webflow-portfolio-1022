@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
 import { Container } from '@/components/layout/Container';
 import { PageHero } from '@/components/ui/PageHero';
+import { Reveal } from '@/components/ui/Reveal';
 import { Picture } from '@/components/ui/Picture';
 import styles from './proyectos.module.css';
 
@@ -104,7 +105,7 @@ export default function ProyectosPage() {
 
       <section className={styles.section}>
         <Container>
-          <div className={styles.grid}>
+          <Reveal className={styles.grid}>
             {PROJECTS.map((p) => (
               <article key={p.title} className={styles.item}>
                 <a
@@ -135,7 +136,7 @@ export default function ProyectosPage() {
               <h2>Coming soon…</h2>
               <p className={styles.desc}>Nuevos proyectos vendrán con el tiempo :)</p>
             </div>
-          </div>
+          </Reveal>
         </Container>
       </section>
     </>

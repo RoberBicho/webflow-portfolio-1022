@@ -5,6 +5,8 @@ import { HeroVideo } from '@/components/ui/HeroVideo';
 import { Card } from '@/components/ui/Card';
 import { RecordList, type RecordEntry } from '@/components/ui/RecordList';
 import { QuoteList, type Quote } from '@/components/ui/Quote';
+import { StatFigure } from '@/components/ui/StatFigure';
+import { Reveal } from '@/components/ui/Reveal';
 import styles from './page.module.css';
 
 export const metadata: Metadata = pageMetadata({
@@ -27,9 +29,9 @@ const ROLES = ['Marketing digital', 'Desarrollador de negocio', 'SDR'];
  * US4 (StatFigure); aquí se muestran estáticas.
  */
 const FIGURES = [
-  { value: '10', suffix: '+', label: 'años de deporte de élite' },
-  { value: '110', suffix: '%', label: 'de entrega en cada proyecto' },
-  { value: '2', suffix: '', label: 'mundos: parqué ↔ dirección' },
+  { value: 10, suffix: '+', label: 'años de deporte de élite' },
+  { value: 110, suffix: '%', label: 'de entrega en cada proyecto' },
+  { value: 2, suffix: '', label: 'mundos: parqué ↔ dirección' },
 ];
 
 /** Tarjetas de "Qué puedo ofrecer" (← index.html #cards-section). */
@@ -171,13 +173,7 @@ export default function HomePage() {
 
         <div className={styles.heroFigures}>
           {FIGURES.map((f) => (
-            <div key={f.label} className={styles.figure}>
-              <span className={styles.figureValue}>
-                {f.value}
-                <span className={styles.figureSuffix}>{f.suffix}</span>
-              </span>
-              <span className={styles.figureLabel}>{f.label}</span>
-            </div>
+            <StatFigure key={f.label} value={f.value} suffix={f.suffix} label={f.label} />
           ))}
         </div>
 
@@ -204,7 +200,7 @@ export default function HomePage() {
       {/* ===== Intro: Deporte / Negocio ===== */}
       <section className={styles.section}>
         <div className={styles.wrap}>
-          <div className={styles.duo}>
+          <Reveal className={styles.duo}>
             <article className={styles.duoItem}>
               <Picture src="/assets/img/home-deporte.png" alt="" width={305} className={styles.duoImg} />
               <h3 className={styles.duoTitle}>Deporte</h3>
@@ -221,7 +217,7 @@ export default function HomePage() {
                 Espíritu emprendedor y creativo, una combinación perfecta para el mundo empresarial.
               </p>
             </article>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -237,7 +233,7 @@ export default function HomePage() {
               TIC.
             </p>
           </header>
-          <div className={styles.cardsGrid}>
+          <Reveal className={styles.cardsGrid}>
             {CARDS.map((c, i) => (
               <Card
                 key={c.title}
@@ -248,7 +244,7 @@ export default function HomePage() {
                 tags={c.tags}
               />
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -259,7 +255,9 @@ export default function HomePage() {
             <p className="eyebrow">Hoja de récords</p>
             <h2 className={styles.sectionTitle}>Del parqué a la dirección</h2>
           </header>
-          <RecordList entries={RECORDS} />
+          <Reveal>
+            <RecordList entries={RECORDS} />
+          </Reveal>
           <div className={styles.strengths}>
             <p className={styles.strengthsLabel}>Cualidades</p>
             <ul className={styles.chips}>
@@ -284,7 +282,7 @@ export default function HomePage() {
               filosofía, induce la actitud, elige las acciones y los resultados vendrán solos.
             </p>
           </header>
-          <ul className={styles.features}>
+          <Reveal as="ul" className={styles.features}>
             {FEATURES.map((f) => (
               <li key={f.title} className={styles.feature}>
                 <Picture src={f.icon} alt="" width={32} className={styles.featureIcon} />
@@ -292,7 +290,7 @@ export default function HomePage() {
                 <p className={styles.featureText}>{f.text}</p>
               </li>
             ))}
-          </ul>
+          </Reveal>
         </div>
       </section>
 
@@ -303,7 +301,9 @@ export default function HomePage() {
             <p className="eyebrow">Referencias</p>
             <h2 className={styles.sectionTitle}>¿Qué piensan los demás?</h2>
           </header>
-          <QuoteList quotes={REFERENCES} />
+          <Reveal>
+            <QuoteList quotes={REFERENCES} />
+          </Reveal>
         </div>
       </section>
     </>

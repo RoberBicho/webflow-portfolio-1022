@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import styles from './Nav.module.css';
 
 const TYPEFORM_URL = 'https://form.typeform.com/to/F6NDrINa?typeform-medium=embed-snippet';
@@ -84,6 +85,7 @@ export function Nav() {
           <a href={TYPEFORM_URL} className={styles.cta} target="_blank" rel="noopener noreferrer">
             ¿Hablamos?
           </a>
+          <ThemeToggle />
         </nav>
       </div>
     </header>
