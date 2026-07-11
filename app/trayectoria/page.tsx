@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
 import { Container } from '@/components/layout/Container';
+import { PageHero } from '@/components/ui/PageHero';
 import { Tabs, type TabItem } from '@/components/ui/Tabs';
 import { Fragment } from 'react';
+import styles from './trayectoria.module.css';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Trayectoria',
@@ -140,36 +142,27 @@ const ESTUDIOS: TLItem[] = [
 
 function Timeline({ items }: { items: TLItem[] }) {
   return (
-    <div className="timeline">
-      <div className="container">
-        <div className="timeline_wraper">
-          <div className="timeline_progress">
-            <div className="timeline_progress_bar" />
-          </div>
-          {items.map((it) => (
-            <div className="timeline_item" key={it.date + it.title}>
-              <div className="timeline_left">
-                <div className="timeline_text_date">{it.date}</div>
-              </div>
-              <div className="timeline_center">
-                <div className={`timeline_circle${it.start ? ' startcircle' : ''}`} />
-              </div>
-              <div className="timeline_right">
-                <h3 className="timeline_heading">{it.title}</h3>
-                <div className="timeline_text_description">
-                  {it.lines.map((l, i) => (
-                    <Fragment key={i}>
-                      {l}
-                      {i < it.lines.length - 1 && <br />}
-                    </Fragment>
-                  ))}
-                </div>
-                {it.location && <div className="timeline_text_location">{it.location}</div>}
-              </div>
+    <div className={styles.timeline}>
+      {items.map((it) => (
+        <div
+          className={`${styles.item} ${it.start ? styles.start : ''}`}
+          key={it.date + it.title}
+        >
+          <div className={styles.date}>{it.date}</div>
+          <div className={styles.content}>
+            <h3 className={styles.title}>{it.title}</h3>
+            <div className={styles.desc}>
+              {it.lines.map((l, i) => (
+                <Fragment key={i}>
+                  {l}
+                  {i < it.lines.length - 1 && <br />}
+                </Fragment>
+              ))}
             </div>
-          ))}
+            {it.location && <div className={styles.location}>{it.location}</div>}
+          </div>
         </div>
-      </div>
+      ))}
     </div>
   );
 }
@@ -189,51 +182,29 @@ const STORY = [
 
 const TABS: TabItem[] = [
   {
-    label: 'Experiencias Relevantes',
-    linkClassName: 'tab_link_experiences',
+    label: 'Experiencias relevantes',
     content: <Timeline items={EXPERIENCIAS} />,
   },
   {
-    label: 'Estudios Relevantes',
-    linkClassName: 'tab_link_studies',
+    label: 'Estudios relevantes',
     content: <Timeline items={ESTUDIOS} />,
   },
   {
-    label: 'Conoce mí historia',
-    linkClassName: 'tab_link_story',
+    label: 'Conoce mi historia',
     content: (
-      <div className="tab-pane-tab-3">
-        <blockquote className="block-quote">
-          {STORY.map((p, i) => (
-            <Fragment key={i}>
-              {p}
-              {i < STORY.length - 1 && (
-                <>
-                  <br />
-                  <br />
-                </>
-              )}
-            </Fragment>
-          ))}
-        </blockquote>
+      <div className={styles.story}>
+        {STORY.map((p, i) => (
+          <p key={i}>{p}</p>
+        ))}
       </div>
     ),
   },
   {
     label: 'CV',
-    linkClassName: 'tab_link_cv',
     content: (
-      <div>
-        <a
-          href={CV_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="link-block-10"
-          download
-        >
-          <h3 className="heading-13">Descargar Curriculum Vitae</h3>
-        </a>
-      </div>
+      <a href={CV_URL} target="_blank" rel="noopener noreferrer" className={styles.cv} download>
+        Descargar Curriculum Vitae
+      </a>
     ),
   },
 ];
@@ -241,22 +212,16 @@ const TABS: TabItem[] = [
 export default function TrayectoriaPage() {
   return (
     <>
-      <div className="image-section quote">
-        <div className="image-section-overlay">
-          <Container>
-            <div className="image-section-overlay-block">
-              <div className="image-section-overlay-title">Trayectoria profesional</div>
-              <div className="image-section-overlay-title subtitle">
-                El tiempo aporta experiencia y las experiencias sabidurías. Si consigues que sean
-                intensas, la sabiduría será mayor.
-              </div>
-            </div>
-          </Container>
-        </div>
-      </div>
-      <div>
-        <Tabs tabs={TABS} className="tabs" menuClassName="tabs-menu" />
-      </div>
+      <PageHero
+        eyebrow="Trayectoria profesional"
+        title="Del parqué a la dirección"
+        subtitle="El tiempo aporta experiencia y las experiencias, sabiduría. Si consigues que sean intensas, la sabiduría será mayor."
+      />
+      <section className={styles.section}>
+        <Container>
+          <Tabs tabs={TABS} />
+        </Container>
+      </section>
     </>
   );
 }

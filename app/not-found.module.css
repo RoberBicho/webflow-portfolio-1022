@@ -1,0 +1,24 @@
+.section {
+  padding: var(--space-9) 0;
+}
+
+.home {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: var(--fs-utility);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform var(--motion-fast) var(--ease),
+    background-color var(--motion-fast) var(--ease);
+}
+
+.home:hover {
+  transform: translateY(-1px);
+  background-color: color-mix(in srgb, var(--color-accent) 82%, #000);
+}

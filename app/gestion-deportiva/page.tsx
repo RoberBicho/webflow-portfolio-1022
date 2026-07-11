@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageMetadata } from '@/lib/seo';
-import { Container } from '@/components/layout/Container';
+import { PageHero } from '@/components/ui/PageHero';
 import { Picture } from '@/components/ui/Picture';
 import type { ReactNode } from 'react';
+import styles from './gestion.module.css';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Metodología deportiva',
@@ -89,35 +90,25 @@ const SECTIONS: Section[] = [
   },
 ];
 
-function ServiceSection({ brown, title, paragraph, listName, items, img, shadow }: Section) {
+function ServiceSection({ brown, title, paragraph, listName, items, img }: Section) {
   return (
-    <section className={`sec${brown ? ' brown' : ''}`}>
-      <div className="con">
-        <div className="service-block">
-          <div className="service-content-wrapper">
-            <h1 className={`heading-service-content${brown ? ' heading-withe' : ''}`}>{title}</h1>
-            <div className={`line${brown ? ' line-withe' : ''}`} />
-            <div className="service-text-block">
-              <p className={`paragraph-services${brown ? ' p-withe' : ''}`}>{paragraph}</p>
-              {listName && (
-                <div className={`list-name-service${brown ? ' list-white' : ''}`}>{listName}</div>
-              )}
-              {items && (
-                <ul role="list">
-                  {items.map((it) => (
-                    <li key={it.text} className={it.className}>
-                      {it.text}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </div>
-          <div className={`service-photo-wrapper${shadow ? ' shadow-withe' : ''}`}>
-            <div className="service-photo-block">
-              <Picture src={img} alt="" className="image-service" />
-            </div>
-          </div>
+    <section className={`${styles.sec} ${brown ? styles.deep : ''}`}>
+      <div className={styles.block}>
+        <div className={styles.content}>
+          <h2 className={styles.title}>{title}</h2>
+          <div className={styles.line} />
+          <p className={styles.paragraph}>{paragraph}</p>
+          {listName && <div className={styles.listName}>{listName}</div>}
+          {items && (
+            <ul className={styles.list} role="list">
+              {items.map((it) => (
+                <li key={it.text}>{it.text}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <div className={styles.media}>
+          <Picture src={img} alt="" className={styles.image} />
         </div>
       </div>
     </section>
@@ -127,33 +118,18 @@ function ServiceSection({ brown, title, paragraph, listName, items, img, shadow 
 export default function GestionDeportivaPage() {
   return (
     <>
-      <div className="subpage-header blog-1">
-        <Container>
-          <h2 className="blog-main-title">Innovación en valor deportiva</h2>
-          <div className="page-subtitle">
-            Metodología de crecimiento de gestión deportiva. Customer Centric e innovación basada en
-            valor para una buena gestión centrada en crecimiento, experimentación y validación.
-          </div>
-        </Container>
-      </div>
+      <PageHero
+        eyebrow="Gestión deportiva"
+        title="Innovación en valor deportiva"
+        subtitle="Metodología de crecimiento de gestión deportiva. Customer-centric e innovación basada en valor para una buena gestión centrada en crecimiento, experimentación y validación."
+      />
 
       {SECTIONS.map((s) => (
         <ServiceSection key={s.title} {...s} />
       ))}
 
-      <div className="sec-black">
-        <div className="con dark w-container">
-          <div className="divisory-line" />
-        </div>
-        <div className="lines-row">
-          {[1, 2, 3, 4, 5, 6].map((n) => (
-            <div key={n} className={`line-col dark _${n}`} style={{ width: '16.66%' }} />
-          ))}
-        </div>
-      </div>
-
-      <Link href="/blog" className="blog-icon">
-        <h1 className="h1-blog">BLOG</h1>
+      <Link href="/blog" className={styles.blogCta} aria-label="Ir al blog">
+        <h2>BLOG</h2>
       </Link>
     </>
   );

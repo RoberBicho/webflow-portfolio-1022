@@ -1,30 +1,28 @@
 'use client';
 
 import { useId, useState, type ReactNode } from 'react';
+import styles from './Tabs.module.css';
 
 export type TabItem = {
   label: string;
   content: ReactNode;
-  /** Clase legacy del enlace de pestaña (p. ej. `tab_link_experiences`, `tab`). */
+  /** (Obsoleto) clase legacy del enlace; ignorada por el sistema 002. */
   linkClassName?: string;
 };
 
 type TabsProps = {
   tabs: TabItem[];
-  /** Clase legacy del contenedor del menú (p. ej. `tabs-menu`, `tabs-menu-2`). */
+  /** (Obsoleto) clase legacy del menú; ignorada. */
   menuClassName?: string;
-  /** Clase legacy del contenedor raíz (p. ej. `tabs`). */
   className?: string;
   contentClassName?: string;
 };
 
 /**
- * Pestañas accesibles sin jQuery (reemplazan `.w-tabs` de Webflow). Emite las
- * clases legacy (`w-tab-menu`, `w-tab-link`, `w--current`, `w-tab-pane`,
- * `w--tab-active`) para conservar el estilo original. Navegación por teclado
- * con flechas (patrón WAI-ARIA de tabs).
+ * Pestañas accesibles sin jQuery (sistema 002). Navegación por teclado con
+ * flechas (patrón WAI-ARIA de tabs), foco visible y estilo por tokens.
  */
-export function Tabs({ tabs, menuClassName, className, contentClassName }: TabsProps) {
+export function Tabs({ tabs, className, contentClassName }: TabsProps) {
   const [active, setActive] = useState(0);
   const baseId = useId();
 
@@ -39,8 +37,8 @@ export function Tabs({ tabs, menuClassName, className, contentClassName }: TabsP
   };
 
   return (
-    <div className={className}>
-      <div className={`w-tab-menu ${menuClassName ?? ''}`} role="tablist" onKeyDown={onKeyDown}>
+    <div className={`${styles.tabs} ${className ?? ''}`}>
+      <div className={styles.menu} role="tablist" onKeyDown={onKeyDown}>
         {tabs.map((t, i) => {
           const selected = i === active;
           return (
@@ -52,15 +50,15 @@ export function Tabs({ tabs, menuClassName, className, contentClassName }: TabsP
               aria-selected={selected}
               aria-controls={`${baseId}-panel-${i}`}
               tabIndex={selected ? 0 : -1}
-              className={`${t.linkClassName ?? ''} w-inline-block w-tab-link ${selected ? 'w--current' : ''}`}
+              className={`${styles.link} ${selected ? styles.linkActive : ''}`}
               onClick={() => setActive(i)}
             >
-              <div>{t.label}</div>
+              {t.label}
             </button>
           );
         })}
       </div>
-      <div className={`w-tab-content ${contentClassName ?? ''}`}>
+      <div className={`${styles.content} ${contentClassName ?? ''}`}>
         {tabs.map((t, i) => (
           <div
             key={t.label}
@@ -68,7 +66,7 @@ export function Tabs({ tabs, menuClassName, className, contentClassName }: TabsP
             id={`${baseId}-panel-${i}`}
             aria-labelledby={`${baseId}-tab-${i}`}
             hidden={i !== active}
-            className={`w-tab-pane ${i === active ? 'w--tab-active' : ''}`}
+            className={styles.pane}
           >
             {t.content}
           </div>

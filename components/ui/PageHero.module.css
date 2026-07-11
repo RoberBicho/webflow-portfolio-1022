@@ -1,0 +1,68 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-deep);
+  color: var(--color-on-deep);
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-deep) 72%, transparent),
+    color-mix(in srgb, var(--color-deep) 90%, transparent)
+  );
+}
+
+.hero:not(.hasCover) .veil {
+  display: none;
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-9) var(--gutter);
+}
+
+.meta {
+  font-family: var(--font-mono);
+  font-size: var(--fs-utility);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin: 0 0 var(--space-4);
+}
+
+.eyebrow {
+  color: var(--color-accent);
+  margin-bottom: var(--space-3);
+}
+
+.title {
+  font-size: var(--fs-h1);
+  color: var(--color-on-deep);
+  letter-spacing: -0.025em;
+  margin: 0 0 var(--space-4);
+  max-width: 20ch;
+}
+
+.subtitle {
+  font-family: var(--font-editorial);
+  font-size: var(--fs-lede);
+  line-height: 1.5;
+  color: var(--color-on-deep);
+  max-width: 60ch;
+  margin: 0;
+}

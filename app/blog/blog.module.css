@@ -1,0 +1,170 @@
+/* Blog — índices (deportivo/marketing) y artículo. Sistema 002. */
+
+.section {
+  padding: var(--space-9) 0;
+}
+
+/* ---------- Índice: rejilla de artículos ---------- */
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-6);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background-color: var(--color-paper-2);
+  transition: transform var(--motion-mid) var(--ease),
+    border-color var(--motion-mid) var(--ease),
+    box-shadow var(--motion-mid) var(--ease);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-lift);
+}
+
+.cover {
+  display: block;
+  aspect-ratio: 16 / 9;
+  background-color: var(--color-paper-3);
+  background-size: cover;
+  background-position: center;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+}
+
+.date {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+}
+
+.title {
+  font-size: var(--fs-h3);
+  margin: 0;
+}
+
+.titleLink {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.titleLink:hover {
+  color: var(--color-accent);
+}
+
+.summary {
+  color: var(--color-ink-2);
+  font-size: var(--fs-small);
+  margin: 0;
+}
+
+.more {
+  margin-top: var(--space-2);
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: var(--fs-utility);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.more:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Artículo: cuerpo editorial (prose) ---------- */
+.article {
+  max-width: var(--prose-max);
+  margin: 0 auto;
+}
+
+.prose {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-ink);
+}
+
+.prose :global(h2),
+.prose :global(h3),
+.prose :global(h4) {
+  margin-top: var(--space-7);
+}
+
+.prose :global(p),
+.prose :global(ul),
+.prose :global(ol) {
+  max-width: none;
+}
+
+.prose :global(img) {
+  border-radius: var(--radius-card);
+  margin: var(--space-6) 0;
+}
+
+.prose :global(.video-embed) {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin: var(--space-6) 0;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--color-paper-3);
+}
+
+.prose :global(.video-embed iframe) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ---------- Artículo: compartir ---------- */
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-line);
+}
+
+.shareLabel {
+  font-family: var(--font-mono);
+  font-size: var(--fs-utility);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+}
+
+.shareBtn {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  color: var(--color-ink-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-utility);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: color var(--motion-fast) var(--ease),
+    border-color var(--motion-fast) var(--ease);
+}
+
+.shareBtn:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}

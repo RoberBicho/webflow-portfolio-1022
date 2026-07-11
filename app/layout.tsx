@@ -5,7 +5,6 @@ import { Nav } from '@/components/layout/Nav';
 import { Footer } from '@/components/layout/Footer';
 import { CookieConsent } from '@/components/analytics/CookieConsent';
 import './globals.css';
-import './legacy-ui.css';
 
 /**
  * Metadata base del sitio (contracts/page-metadata.md). Cada página añade su

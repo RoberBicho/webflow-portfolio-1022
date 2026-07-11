@@ -3,6 +3,8 @@ import { pageMetadata } from '@/lib/seo';
 import { Container } from '@/components/layout/Container';
 import { Picture } from '@/components/ui/Picture';
 import { Tabs, type TabItem } from '@/components/ui/Tabs';
+import { PageHero } from '@/components/ui/PageHero';
+import styles from './libros.module.css';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Libros recomendados',
@@ -75,15 +77,13 @@ const AGILE: Book[] = [
   },
 ];
 
-function BookGrid({ books, gridClassName }: { books: Book[]; gridClassName: string }) {
+function BookGrid({ books }: { books: Book[] }) {
   return (
-    <div className={gridClassName}>
+    <div className={styles.grid}>
       {books.map((b) => (
-        <div className="div-block-14" key={b.img}>
-          <div>
-            <Picture src={b.img} alt="" width={130} height={190} className="image-4" />
-          </div>
-          <div className="text-block-7">{b.text}</div>
+        <div className={styles.book} key={b.img}>
+          <Picture src={b.img} alt="" width={130} height={190} className={styles.cover} />
+          <p className={styles.text}>{b.text}</p>
         </div>
       ))}
     </div>
@@ -92,67 +92,64 @@ function BookGrid({ books, gridClassName }: { books: Book[]; gridClassName: stri
 
 const TABS: TabItem[] = [
   {
-    label: 'Crecimineto Personal',
-    linkClassName: 'tab',
+    label: 'Crecimiento personal',
     content: (
       <>
-        <div className="text_description_personal">
+        <p className={styles.tabIntro}>
           Estás en la categoría de lecturas de crecimiento personal.
-        </div>
-        <BookGrid books={PERSONAL} gridClassName="div-block-20" />
+        </p>
+        <BookGrid books={PERSONAL} />
       </>
     ),
   },
   {
     label: 'Negocio',
-    linkClassName: 'tab',
     content: (
       <>
-        <div className="text_description_negocio">
+        <p className={styles.tabIntro}>
           Estás en la categoría de lecturas sobre desarrollo de negocio.
-        </div>
-        <BookGrid books={NEGOCIO} gridClassName="div-block-20" />
+        </p>
+        <BookGrid books={NEGOCIO} />
       </>
     ),
   },
   {
-    label: 'Metodologías Ágiles',
-    linkClassName: 'tab',
+    label: 'Metodologías ágiles',
     content: (
       <>
-        <div className="text_description_agile">
-          Estás en la categoría de lecturas sobre metodologías ágiles. Éstas son aquellas que sirven
-          para romper con la organización tradicional de flujos de trabajo ayudando a las empresas
-          que dichos flujos sean más rápidos, eficientes y productivos.
-        </div>
-        <BookGrid books={AGILE} gridClassName="three_columns_grid_books" />
+        <p className={styles.tabIntro}>
+          Estás en la categoría de lecturas sobre metodologías ágiles: aquellas que rompen con la
+          organización tradicional de flujos de trabajo, ayudando a las empresas a que sean más
+          rápidos, eficientes y productivos.
+        </p>
+        <BookGrid books={AGILE} />
       </>
     ),
   },
   {
     label: 'Programación',
-    linkClassName: 'tab',
     content: (
-      <div className="text_description_code">
+      <p className={styles.tabIntro}>
         Estás en la categoría de lecturas sobre programación informática. Principalmente dirigidas
         al desarrollo web.
-      </div>
+      </p>
     ),
   },
 ];
 
 export default function LibrosRecomendadosPage() {
   return (
-    <div className="section readings bg-white">
-      <Container className="container-3">
-        <h1 className="heading-14">Lecturas recomendadas</h1>
-        <div>
-          Os presento algunas de las lecturas que más me han llamado la atención de todas las que he
-          podido leer hasta ahora con el objetivo de que os puedan ilustrar de alguna manera.
-          Encontraréis libros de todo tipo.
-        </div>
-        <Tabs tabs={TABS} menuClassName="tabs-menu-2" />
-      </Container>
-    </div>
+    <>
+      <PageHero
+        eyebrow="Libros recomendados"
+        title="Lecturas recomendadas"
+        subtitle="Algunas de las lecturas que más me han llamado la atención, con el objetivo de que os puedan ilustrar de alguna manera. Encontraréis libros de todo tipo."
+      />
+      <section className={styles.section}>
+        <Container>
+          <Tabs tabs={TABS} />
+        </Container>
+      </section>
+    </>
   );
 }

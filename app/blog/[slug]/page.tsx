@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import { Container } from '@/components/layout/Container';
+import { PageHero } from '@/components/ui/PageHero';
 import { mdxComponents } from '@/components/mdx/MDXComponents';
 import { getAllPosts, getPostBySlug } from '@/lib/posts';
+import styles from '../blog.module.css';
 
 /**
  * Página de artículo del blog (T033). Un `content/blog/{slug}.mdx` por ruta
@@ -69,28 +71,18 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <>
-      <div
-        className="blog-post-header"
-        style={coverImage ? { backgroundImage: `url('${coverImage}')` } : undefined}
-      >
-        <div className="blog-post-header-overlay">
-          <Container>
-            <div className="blog-single-post-date">{formatDate(date)}</div>
-            <h1 className="subpage-title blog-post-title">{title}</h1>
-          </Container>
-        </div>
-      </div>
+      <PageHero meta={formatDate(date)} title={title} coverImage={coverImage} />
 
-      <div className="section">
+      <section className={styles.section}>
         <Container>
-          <article className="blog-post-page-content">
-            <div className="w-richtext">
+          <article className={styles.article}>
+            <div className={styles.prose}>
               <MDXRemote source={post.content} components={mdxComponents} />
             </div>
-            <div className="single-post-author-block" />
-            <div className="social-share-buttons">
+            <div className={styles.share}>
+              <span className={styles.shareLabel}>Compartir</span>
               <a
-                className="social-share-btn fb"
+                className={styles.shareBtn}
                 href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -98,7 +90,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 Facebook
               </a>
               <a
-                className="social-share-btn tw"
+                className={styles.shareBtn}
                 href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(title)}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -106,17 +98,17 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 Twitter
               </a>
               <a
-                className="social-share-btn lnk"
+                className={styles.shareBtn}
                 href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(title)}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Linkedin
+                LinkedIn
               </a>
             </div>
           </article>
         </Container>
-      </div>
+      </section>
     </>
   );
 }

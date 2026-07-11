@@ -315,7 +315,7 @@ hr {
 }
 
 /* ==========================================================================
-   6. GRID legacy (transitorio — se retira en US2, research R3)
+   6. CONTENEDOR centrado (usado por el componente Container)
    ========================================================================== */
 .container {
   margin-left: auto;
@@ -323,22 +323,6 @@ hr {
   max-width: var(--content-max);
   padding-left: var(--gutter);
   padding-right: var(--gutter);
-}
-
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-5);
-}
-
-.col {
-  position: relative;
-  flex: 1 1 0;
-  min-width: 0;
-}
-
-[class*='col-'] {
-  min-width: 0;
 }
 
 /* ==========================================================================
