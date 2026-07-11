@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { pageMetadata } from '@/lib/seo';
 import { Container } from '@/components/layout/Container';
 import { Picture } from '@/components/ui/Picture';
@@ -151,9 +152,9 @@ export default function GestionDeportivaPage() {
         </div>
       </div>
 
-      <a href="/blog" className="blog-icon">
+      <Link href="/blog" className="blog-icon">
         <h1 className="h1-blog">BLOG</h1>
-      </a>
+      </Link>
     </>
   );
 }

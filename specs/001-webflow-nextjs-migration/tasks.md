@@ -137,12 +137,12 @@ description: "Task list — Migración del portfolio Webflow a Next.js"
 
 **Purpose**: Retirada de dependencias obsoletas, rendimiento, docs y despliegue.
 
-- [ ] T044 Confirmar retirada total de dependencias obsoletas (jQuery, WebFont loader, html5shiv, placeholders.js, anti-flicker, authpack, Finsweet) — sin regresiones observables (FR-005, quickstart V2)
-- [ ] T045 [P] Auditoría Lighthouse en Home y en un artículo: Performance/SEO/Accessibility ≥ 90 (SC-005); comparar peso/peticiones con el actual (SC-008)
-- [ ] T046 [P] Verificar resiliencia de assets: todos los `src` locales; el sitio se ve completo sin el Webflow original (SC-007, quickstart V9)
-- [ ] T047 [P] Actualizar `README.md` con nuevo stack, scripts, flujo de contenidos y despliegue
-- [ ] T048 Configurar despliegue (Vercel/Netlify) con las redirecciones y publicar en `www.robertosfweb.es`
-- [ ] T049 Ejecutar la validación completa de `quickstart.md` (V1–V9) como gate final
+- [x] T044 Confirmar retirada total de dependencias obsoletas (jQuery, WebFont loader, html5shiv, placeholders.js, anti-flicker, authpack, Finsweet) — sin regresiones observables (FR-005, quickstart V2) — 0 refs en `out/` y en `app/`/`components/` (solo comentarios "sin jQuery"); las únicas menciones a Webflow son contenido del artículo `publicar-webflow-en-netlify`
+- [x] T045 [P] Auditoría Lighthouse en Home y en un artículo: Performance/SEO/Accessibility ≥ 90 (SC-005); comparar peso/peticiones con el actual (SC-008) — Lighthouse desktop v12 sobre `out/` servido: Home P98/A11y93/BP100/SEO100, Artículo P99/A11y94/BP100/SEO100. Fix a11y: `role="img"` en estrellas de referencias. Pendientes por paridad de marca heredada: `color-contrast` y `target-size` (no bloquean, ≥90). SC-008: la Home pasa de 44 a 6 peticiones externas (resto autoalojado)
+- [x] T046 [P] Verificar resiliencia de assets: todos los `src` locales; el sitio se ve completo sin el Webflow original (SC-007, quickstart V9) — 0 assets img/video/source externos en `out/`; único `src` externo = iframe de YouTube embed (esperado). Los `href` externos son enlaces legítimos (redes, Typeform, GitHub, YouTube). Nota: enlaces YouTube mal formados heredados fielmente del `legacy/webflow-netlify.html`
+- [x] T047 [P] Actualizar `README.md` con nuevo stack, scripts, flujo de contenidos y despliegue — reescrito para Next.js 15 (App Router/MDX/export estático), scripts, flujo de alta de artículos y despliegue Vercel/Netlify
+- [~] T048 Configurar despliegue (Vercel/Netlify) con las redirecciones y publicar en `www.robertosfweb.es` — **configurado como código**: `vercel.json` (14 redirects), `netlify.toml` (build/publish) y `public/_redirects` (14, presente en `out/`). El **publish real** a `www.robertosfweb.es` requiere las credenciales del hosting del usuario (acción manual pendiente)
+- [~] T049 Ejecutar la validación completa de `quickstart.md` (V1–V9) como gate final — **verificado en build/local**: V2 (0 refs Webflow/jQuery), V5 (title/description/canonical/OG en fuente, `sitemap.xml` 13 URLs, `robots.txt`→sitemap), V6 (alta de MDX de prueba publica ruta + índice + sitemap sin tocar plantillas), V8 (Lighthouse ≥90), V9 (assets locales). V4 con `curl -I` (301), V1/V3 (paridad visual/widgets en navegador) y V7 (analítica/Typeform en runtime) requieren el despliegue en producción (T048 publish)
 
 ---
 
