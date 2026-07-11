@@ -2,26 +2,44 @@ import { Picture } from './Picture';
 import styles from './Card.module.css';
 
 type CardProps = {
-  icon: string;
+  /** Orden mostrado como índice editorial (01, 02, 03…). */
+  index?: number;
+  icon?: string;
   iconWidth?: number;
   title: string;
   text: string;
-  tags: string;
+  /** Conjunto contenido de etiquetas (máx. 4 — component-inventory). */
+  tags?: string[];
 };
 
 /**
- * Tarjeta de la home ("Qué puedo ofrecer"). Porta el bloque `.div-block-9` de
- * Webflow: icono, título, descripción y una franja de etiquetas entre líneas.
+ * Tarjeta de "Qué puedo ofrecer" (sistema 002). Presenta un índice editorial,
+ * título, descripción y hasta 4 etiquetas contenidas. Estados hover (elevar +
+ * borde ámbar) y focus vía tokens.
  */
-export function Card({ icon, iconWidth = 70, title, text, tags }: CardProps) {
+export function Card({ index, icon, iconWidth = 44, title, text, tags = [] }: CardProps) {
+  const shownTags = tags.slice(0, 4);
   return (
-    <div className={styles.card}>
-      <Picture src={icon} alt="" width={iconWidth} className={styles.icon} />
+    <article className={styles.card}>
+      <div className={styles.head}>
+        {index != null && (
+          <span className={styles.index} aria-hidden="true">
+            {String(index).padStart(2, '0')}
+          </span>
+        )}
+        {icon && <Picture src={icon} alt="" width={iconWidth} className={styles.icon} />}
+      </div>
       <h3 className={styles.title}>{title}</h3>
       <p className={styles.text}>{text}</p>
-      <div className={styles.divider} />
-      <div className={styles.tags}>{tags}</div>
-      <div className={styles.divider} />
-    </div>
+      {shownTags.length > 0 && (
+        <ul className={styles.tags}>
+          {shownTags.map((t) => (
+            <li key={t} className={styles.tag}>
+              {t}
+            </li>
+          ))}
+        </ul>
+      )}
+    </article>
   );
 }

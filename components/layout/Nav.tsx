@@ -44,6 +44,11 @@ export function Nav() {
   return (
     <header className={styles.navbar} role="banner">
       <div className={styles.inner}>
+        <Link href="/" className={styles.brand} aria-label="Roberto Sánchez — inicio">
+          <span className={styles.brandName}>Roberto Sánchez</span>
+          <span className={styles.brandTag}>del parqué a la dirección</span>
+        </Link>
+
         <button
           type="button"
           className={styles.toggle}

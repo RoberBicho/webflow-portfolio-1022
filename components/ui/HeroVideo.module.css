@@ -1,8 +1,12 @@
-/* Vídeo de fondo del hero (← .hero-video / .w-background-video de Webflow). */
+/* Hero con vídeo de fondo — sistema 002: capa de petróleo + contenido. */
 .hero {
   position: relative;
   width: 100%;
+  min-height: min(88vh, 760px);
+  display: flex;
+  align-items: flex-end;
   overflow: hidden;
+  background-color: var(--color-deep);
 }
 
 .video {
@@ -14,7 +18,30 @@
   z-index: 0;
 }
 
-.overlay {
-  position: relative;
+/* Velo de petróleo: degradado que oscurece la base para asegurar contraste. */
+.veil {
+  position: absolute;
+  inset: 0;
   z-index: 1;
+  background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-deep) 42%, transparent) 0%,
+      color-mix(in srgb, var(--color-deep) 78%, transparent) 62%,
+      var(--color-deep) 100%
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-deep) 55%, transparent) 0%,
+      transparent 60%
+    );
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-9) var(--gutter) var(--space-8);
+  color: var(--color-on-deep);
 }

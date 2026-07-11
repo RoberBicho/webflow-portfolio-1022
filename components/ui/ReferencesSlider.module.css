@@ -1,107 +1,105 @@
-/* Carrusel de referencias (← .testimonials / .mask-2 / .eslide de Webflow). */
+/* Carrusel de referencias (transitorio — US3 lo reformula a citas editoriales). */
 .testimonials {
   position: relative;
-  height: 400px;
-  margin: 0 140px;
-  background-color: #fff;
+  margin: 0 auto;
+  max-width: 760px;
 }
 
 .mask {
-  height: 340px;
-  margin: 0 10px;
-  padding: 0 25px 0 30px;
   overflow: hidden;
-  background-color: #fff;
+  padding: 0 var(--space-2);
 }
 
 .slide {
-  height: 280px;
-  margin: 40px 60px 0 0;
-  border: 3px solid #b2cdff;
-  border-radius: 15px;
-  background-color: #fff;
-  box-shadow: 11px 11px 8px 1px rgba(0, 0, 0, 0.48);
-  overflow: hidden;
+  padding: var(--space-7);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background-color: var(--color-paper-2);
 }
 
 .quote {
-  margin: 40px 40px 0;
-  color: #4e3e40;
-  font-size: 17px;
+  font-family: var(--font-editorial);
+  font-size: var(--fs-lede);
+  line-height: 1.5;
   font-style: italic;
+  color: var(--color-ink);
+  margin-bottom: var(--space-5);
 }
 
 .author {
-  margin: 50px 40px 10px;
-  color: #4e3e40;
-  font-family: var(--font-heading);
-  font-weight: 700;
+  margin: 0;
+  color: var(--color-ink-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-utility);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 500;
 }
 
 .stars {
   display: flex;
   gap: 2px;
-  margin: 0 40px;
+  margin-top: var(--space-4);
 }
 
-/* Flechas de navegación (← .w-slider-arrow-*). */
+/* Flechas de navegación. */
 .arrow {
   position: absolute;
-  top: 0;
-  bottom: 0;
+  top: 50%;
+  transform: translateY(-50%);
   width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0;
-  border: 0;
-  background: transparent;
-  color: #4e3e40;
-  font-size: 28px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  color: var(--color-ink-2);
+  font-size: 22px;
   line-height: 1;
   cursor: pointer;
+  transition: color var(--motion-fast) var(--ease),
+    border-color var(--motion-fast) var(--ease);
 }
 .arrowLeft {
-  left: 0;
+  left: -8px;
 }
 .arrowRight {
-  right: 0;
+  right: -8px;
 }
 .arrow:hover {
-  color: #1f6fff;
+  color: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
-/* Puntos de navegación (← .w-slider-nav). */
+/* Puntos de navegación. */
 .nav {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -6px;
   display: flex;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
 }
 .dot {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background-color: rgba(78, 62, 64, 0.35);
+  background-color: var(--color-line);
   cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease);
 }
 .dotActive {
-  background-color: #4e3e40;
+  background-color: var(--color-accent);
 }
 
-@media screen and (max-width: 991px) {
-  .testimonials {
-    margin: 0;
+@media screen and (max-width: 767px) {
+  .arrowLeft {
+    left: 0;
   }
-}
-
-@media screen and (max-width: 479px) {
-  .testimonials {
-    height: 475px;
+  .arrowRight {
+    right: 0;
   }
 }

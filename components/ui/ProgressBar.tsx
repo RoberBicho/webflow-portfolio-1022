@@ -43,7 +43,7 @@ export function ProgressBar({ label, width, display }: ProgressBarProps) {
 
   return (
     <div>
-      <div className="long-feature-title">{label}</div>
+      <div className={styles.label}>{label}</div>
       <div
         ref={ref}
         className={styles.track}

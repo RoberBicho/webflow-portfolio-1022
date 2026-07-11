@@ -2,10 +2,11 @@ import type { ReactNode } from 'react';
 import styles from './HeroVideo.module.css';
 
 /**
- * Vídeo de fondo autoalojado del hero, sin jQuery ni el runtime de Webflow.
- * Reproduce el `.w-background-video` original: autoplay en bucle, silenciado y
- * `playsInline`, con póster local. Los `children` se renderizan sobre el
- * overlay tintado (`.hero-overlay-block`, definido en legacy-ui.css).
+ * Vídeo de fondo autoalojado del hero (sistema 002). Reproduce el
+ * `.w-background-video` original (autoplay en bucle, silenciado, `playsInline`,
+ * póster local) y superpone una capa de petróleo con degradado sobre la que se
+ * componen los `children` (titular + roles + cifras). La capa garantiza
+ * contraste AA del texto claro sobre el vídeo.
  */
 export function HeroVideo({ children }: { children: ReactNode }) {
   return (
@@ -23,7 +24,8 @@ export function HeroVideo({ children }: { children: ReactNode }) {
         <source src="/assets/video/hero-video.mp4" type="video/mp4" />
         <source src="/assets/video/hero-video.webm" type="video/webm" />
       </video>
-      <div className={`${styles.overlay} hero-overlay-block`}>{children}</div>
+      <div className={styles.veil} aria-hidden="true" />
+      <div className={styles.content}>{children}</div>
     </div>
   );
 }
