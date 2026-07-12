@@ -28,7 +28,7 @@ const SECTIONS: Section[] = [
   {
     title: 'Metodología',
     paragraph:
-      'El tiempo y el coste en el mundo del deporte son muy ajustados. Cada vez más. Un problema al que se enfrenta cada día. Por ello poseer una metodología, es clave para organizar los tiempos y costes. Esto ayuda a gestionar y minimizar los riesgos de los proyectos permitiendo además, desarrollar las habilidades del equipo.',
+      'El tiempo y el coste en el mundo del deporte son muy ajustados. Cada vez más. Un problema al que se enfrenta cada día. Por ello poseer una metodología, es clave para organizar los tiempos y costes. Esto ayuda a gestionar y minimizar los riesgos de los proyectos permitiendo además, desarrollar las habilidades del equipo. Una metodología que he puesto en práctica, por ejemplo, en la coordinación integral del Galicia Sportech Congress.',
     listName: 'Metodologías:',
     items: [
       { text: 'De Ideación', className: 'list-item' },
@@ -58,7 +58,7 @@ const SECTIONS: Section[] = [
   {
     title: 'Tecnología',
     paragraph:
-      'Las herramientas tecnológicas son un apoyo imprescindible para poder centrarse en las cosas que realmente aportan valor. Conocer y aplicar cuales son las necesarias en cada momento.',
+      'Las herramientas tecnológicas son un apoyo imprescindible para poder centrarse en las cosas que realmente aportan valor. Conocer y aplicar cuales son las necesarias en cada momento. Un ejemplo real es el liderazgo de GS360play, plataforma de streaming al servicio de entidades deportivas.',
     img: '/assets/img/gd-herramientas-tecnologicas.jpg',
   },
   {

@@ -25,20 +25,30 @@ type TLItem = {
 
 const EXPERIENCIAS: TLItem[] = [
   {
-    date: 'Marzo 2022 - Actualidad',
-    title: 'Desarrollador de negocio - Ventas',
+    date: 'Feb. 2025 - Actualidad',
+    title: 'Project Manager & Sport Business Consultant',
+    // Funciones provisionales (se refinarán con un nuevo informe — spec 003 FR-006).
     lines: [
-      'Desarrollo de negocio phygital',
-      'Directo to Consumer',
-      'Creación de contenido',
-      'RRSS',
-      'Email marketing',
+      'Liderazgo de la plataforma de streaming GS360play',
+      'Diseño y coordinación de proyectos para entidades deportivas',
+      'Coordinación del Galicia Sportech Congress',
     ],
-    location: 'Decathlon - Vigo',
+    location: 'HubIN - Vigo (híbrido)',
     start: true,
   },
   {
-    date: 'Marzo 2021 - Actualidad',
+    date: 'Marzo 2022 - 2025',
+    title: 'Líder de segunda vida y servicio postventa',
+    lines: [
+      'Liderazgo de segunda vida y reacondicionado',
+      'Servicio postventa',
+      'Desarrollo de negocio phygital',
+      'Experiencia de cliente',
+    ],
+    location: 'Decathlon - Vigo',
+  },
+  {
+    date: 'Marzo 2021 - Feb. 2022',
     title: 'SDR - Marketing manager',
     lines: [
       'Desarrollo web WordPress',
@@ -90,7 +100,7 @@ const EXPERIENCIAS: TLItem[] = [
 
 const ESTUDIOS: TLItem[] = [
   {
-    date: 'Octubre 2021 - Actualidad',
+    date: 'Octubre 2021 - Junio 2022',
     title: 'Máster Gestión empresarial del deporte',
     lines: [
       'Modelos de competición',
@@ -174,7 +184,7 @@ const STORY = [
   'Por desgracia, el deporte de alto rendimiento tiene una fecha de caducidad, y yo, he llegado a ella. Todo a causa de las lesiones en mi rodilla.',
   'Por lo que estoy en desarrollando una carrera laboral diferente que me permita desarrollar todas las habilidades que podido aprender en el deporte hasta ahora. Trabajo en equipo, motivación, creatividad, poder ayudar a los demás desde la humildad... Habilidades que hacen que cada día sea diferente y motivador.',
   'Me gustaría desarrollar estas habilidades con aquellos que apuesten y confíen en mi para crecer juntos, aportando una visión conjunta de administración, ventas, comunicación, lógica de negocio y también programación en proyectos TIC.',
-  'Incapaz de desapegarme de lo que ha sido mi vida (deporte), estoy en proceso de formación en un máster en Gestión empresarial del deporte. El objetivo es poder contribuir de una manera diferente al campo deportivo aportando profesionalidad.',
+  'Incapaz de desapegarme de lo que ha sido mi vida (el deporte), completé un máster en Gestión empresarial del deporte y hoy trabajo en HubIN como Project Manager y Sport Business Consultant: profesionalizo entidades deportivas combinando negocio, tecnología y automatización. Es mi manera de seguir aportando al deporte desde otro lugar.',
   'Como podéis comprobar, siempre he demostrado un alto sacrificio y compromiso en todo aquello que comienzo. La búsqueda por crecer marca mi camino. Moviéndome siempre entre actividades tanto creativas y flexibles como metodológicas, que exigían un alto grado de agilidad.',
   'Ante cualquier circunstancia, no dudéis en poneros en contacto conmigo, por teléfono, email o a través de LinkedIn.',
   'Muchas gracias por prestarme vuestra atención',

@@ -20,18 +20,17 @@ export const metadata: Metadata = pageMetadata({
 const CV_URL = 'https://drive.google.com/file/d/19-6ylzpN4obAJa3uxMwgpr3WmZ2cMpp-/view?usp=sharing';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/roberto-sanchez-figueroa/';
 
-/** Roles del hero (← index.html: MARKETING DIGITAL / DESARROLLADOR DE NEGOCIO / SDR). */
-const ROLES = ['Marketing digital', 'Desarrollador de negocio', 'SDR'];
+/** Roles del hero — posicionamiento sport business actual (spec 003 FR-007). */
+const ROLES = ['Sport Business Consultant', 'Project Manager', 'Experto en automatizaciones'];
 
 /**
- * Cifras del relato deporte↔negocio (placeholders de dirección — a confirmar
- * con el cliente, ver Assumptions del spec y T033). El conteo animado llega en
- * US4 (StatFigure); aquí se muestran estáticas.
+ * Cifras del relato deporte↔negocio con datos reales verificables (spec 003
+ * FR-008). El conteo animado lo hace StatFigure; etiquetas afinables.
  */
 const FIGURES = [
+  { value: 500, suffix: '', label: 'asistentes en el congreso que coordiné' },
+  { value: 30, suffix: '+', label: 'ponentes en la sala de innovación que dirigí' },
   { value: 10, suffix: '+', label: 'años de deporte de élite' },
-  { value: 110, suffix: '%', label: 'de entrega en cada proyecto' },
-  { value: 2, suffix: '', label: 'mundos: parqué ↔ dirección' },
 ];
 
 /** Tarjetas de "Qué puedo ofrecer" (← index.html #cards-section). */
@@ -115,16 +114,22 @@ const RECORDS: RecordEntry[] = [
     discipline: 'formacion',
   },
   {
-    period: '2022→',
-    title: 'Desarrollador de negocio · Ventas',
+    period: '2021–2022',
+    title: 'Máster en Gestión empresarial del deporte',
+    detail: 'Universidade de Vigo',
+    discipline: 'formacion',
+  },
+  {
+    period: '2022–2025',
+    title: 'Líder de segunda vida y servicio postventa',
     detail: 'Decathlon',
     discipline: 'negocio',
   },
   {
     period: 'HOY',
-    title: 'Máster en Gestión empresarial del deporte',
-    detail: 'En curso',
-    discipline: 'formacion',
+    title: 'Project Manager & Sport Business Consultant',
+    detail: 'HubIN',
+    discipline: 'negocio',
   },
 ];
 
@@ -167,8 +172,9 @@ export default function HomePage() {
           ))}
         </ul>
         <p className={styles.heroLede}>
-          Del rendimiento deportivo de élite a la dirección de negocio: ayudo a desarrollar ideas y
-          proyectos con mentalidad de equipo, disciplina y visión estratégica.
+          Del rendimiento deportivo de élite a la consultoría de negocio deportivo: hoy ayudo a
+          profesionalizar entidades deportivas combinando estrategia de negocio, tecnología y
+          automatización.
         </p>
 
         <div className={styles.heroFigures}>
@@ -214,7 +220,8 @@ export default function HomePage() {
               <Picture src="/assets/img/home-negocio.png" alt="" width={305} className={styles.duoImg} />
               <h3 className={styles.duoTitle}>Negocio</h3>
               <p className={styles.duoText}>
-                Espíritu emprendedor y creativo, una combinación perfecta para el mundo empresarial.
+                Hoy lidero proyectos y automatizaciones que profesionalizan entidades deportivas,
+                uniendo negocio y tecnología.
               </p>
             </article>
           </Reveal>
