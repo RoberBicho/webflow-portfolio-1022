@@ -1,0 +1,394 @@
+/* ==========================================================================
+   globals.css — Sistema de diseño «del parqué a la dirección» (feature 002)
+   Fuente de verdad de tokens. Los componentes se estilan SOLO vía var(--*).
+   Valores aprobados en specs/002-visual-redesign/contracts/design-tokens.md.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. TOKENS — Tema claro (:root)
+   ========================================================================== */
+:root {
+  /* ---- Color: superficies e ink ---- */
+  --color-paper: #fbfaf7; /* fondo base (off-white cálido) */
+  --color-paper-2: #f2efe8; /* superficie de tarjeta */
+  --color-paper-3: #eae6dc; /* superficie hundida */
+  --color-ink: #1a1815; /* texto principal (casi-negro cálido) */
+  --color-ink-2: #57524a; /* texto secundario (slate cálido) */
+  --color-ink-3: #6a655a; /* meta / captions (AA 4.5:1 sobre paper/paper-2/paper-3) */
+  --color-line: #e2ddd1; /* hairlines / bordes */
+
+  /* ---- Color: acento y petróleo ---- */
+  --color-accent: #b4601c; /* acento único de marca (ámbar de resina) */
+  --color-accent-soft: #f3e4d2; /* fondos suaves de acento */
+  --color-link: #a85a18; /* acento afinado a AA para texto de enlace */
+  --color-deep: #133c3a; /* bloques oscuros (petróleo) */
+  --color-on-deep: #ede9e0; /* texto sobre petróleo */
+  --color-on-deep-2: #b7bdb2; /* texto secundario sobre petróleo */
+
+  /* ---- Tipografía: familias (roles) → mapean las variables de next/font ---- */
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-editorial: var(--font-fraunces), Georgia, 'Times New Roman', serif;
+  --font-body: var(--font-source), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, 'SFMono-Regular', monospace;
+
+  /* ---- Tipografía: escala fluida (clamp) ---- */
+  --fs-display: clamp(44px, 8vw, 108px);
+  --fs-h1: clamp(34px, 5vw, 60px);
+  --fs-h2: clamp(26px, 3.6vw, 40px);
+  --fs-h3: clamp(21px, 2.4vw, 28px);
+  --fs-lede: clamp(19px, 2.2vw, 23px);
+  --fs-body: clamp(16px, 1.1vw, 17px);
+  --fs-small: 14px;
+  --fs-utility: 12.5px;
+
+  --lh-tight: 1.04;
+  --lh-heading: 1.14;
+  --lh-body: 1.62;
+
+  --measure: 65ch; /* ancho de línea objetivo del cuerpo */
+  --tracking-utility: 0.14em; /* versalitas / etiquetas mono */
+
+  /* ---- Espaciado ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --content-max: 1160px;
+  --prose-max: 68ch;
+
+  /* ---- Radio ---- */
+  --radius-sm: 8px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+
+  /* ---- Sombra ---- */
+  --shadow-sm: 0 1px 2px rgb(26 24 21 / 0.05);
+  --shadow-lift: 0 18px 40px -24px rgb(26 24 21 / 0.32);
+
+  /* ---- Movimiento ---- */
+  --motion-fast: 160ms;
+  --motion-mid: 240ms;
+  --motion-reveal: 520ms;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   2. TOKENS — Tema oscuro
+   Se aplica por preferencia del SO y por conmutador (data-theme). Los
+   componentes NUNCA declaran color literal dentro de estos bloques.
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: #121513;
+    --color-paper-2: #1a1e1b;
+    --color-paper-3: #232825;
+    --color-ink: #f1eee6;
+    --color-ink-2: #aba79c;
+    --color-ink-3: #8f8b80;
+    --color-line: #2b302c;
+    --color-accent: #e19446;
+    --color-accent-soft: #33261a;
+    --color-link: #e19446;
+    --color-deep: #0c2726;
+    --color-on-deep: #e7e3da;
+    --color-on-deep-2: #a7ada2;
+    color-scheme: dark;
+  }
+}
+
+/* Conmutador explícito: gana sobre la media query en ambos sentidos. */
+:root[data-theme='dark'] {
+  --color-paper: #121513;
+  --color-paper-2: #1a1e1b;
+  --color-paper-3: #232825;
+  --color-ink: #f1eee6;
+  --color-ink-2: #aba79c;
+  --color-ink-3: #8f8b80;
+  --color-line: #2b302c;
+  --color-accent: #e19446;
+  --color-accent-soft: #33261a;
+  --color-link: #e19446;
+  --color-deep: #0c2726;
+  --color-on-deep: #e7e3da;
+  --color-on-deep-2: #a7ada2;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --color-paper: #fbfaf7;
+  --color-paper-2: #f2efe8;
+  --color-paper-3: #eae6dc;
+  --color-ink: #1a1815;
+  --color-ink-2: #57524a;
+  --color-ink-3: #6a655a;
+  --color-line: #e2ddd1;
+  --color-accent: #b4601c;
+  --color-accent-soft: #f3e4d2;
+  --color-link: #a85a18;
+  --color-deep: #133c3a;
+  --color-on-deep: #ede9e0;
+  --color-on-deep-2: #b7bdb2;
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   3. RESET mínimo moderno
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden; /* garantía anti scroll-horizontal del body (FR-014) */
+}
+
+img,
+picture,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ==========================================================================
+   4. TIPOGRAFÍA base por rol
+   ========================================================================== */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  color: var(--color-ink);
+  line-height: var(--lh-heading);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0 0 var(--space-4);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--fs-h1);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+h2 {
+  font-size: var(--fs-h2);
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: var(--fs-h3);
+}
+
+h4 {
+  font-size: var(--fs-lede);
+  font-weight: 600;
+}
+
+h5,
+h6 {
+  font-size: var(--fs-body);
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 var(--space-4);
+  max-width: var(--measure);
+}
+
+a {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--color-link) 45%, transparent);
+  transition: text-decoration-color var(--motion-fast) var(--ease),
+    color var(--motion-fast) var(--ease);
+}
+
+a:hover {
+  text-decoration-color: var(--color-link);
+}
+
+strong,
+b {
+  font-weight: 700;
+}
+
+ul,
+ol {
+  padding-left: 1.2em;
+  max-width: var(--measure);
+}
+
+li {
+  margin-bottom: var(--space-2);
+}
+
+blockquote {
+  font-family: var(--font-editorial);
+  font-size: var(--fs-lede);
+  line-height: 1.42;
+  font-style: italic;
+  color: var(--color-ink);
+  margin: var(--space-6) 0;
+  padding-left: var(--space-5);
+  border-left: 3px solid var(--color-accent);
+}
+
+code,
+kbd,
+samp {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  margin: var(--space-7) 0;
+}
+
+/* Utilidades tipográficas reutilizables (rol utility / editorial) */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-utility);
+  font-weight: 500;
+  letter-spacing: var(--tracking-utility);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.lede {
+  font-size: var(--fs-lede);
+  line-height: 1.5;
+  color: var(--color-ink-2);
+  max-width: 58ch;
+}
+
+.editorial {
+  font-family: var(--font-editorial);
+}
+
+/* ==========================================================================
+   5. FOCO visible global (FR-010)
+   ========================================================================== */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Quitar outline sólo cuando NO es navegación por teclado */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ==========================================================================
+   6. CONTENEDOR centrado (usado por el componente Container)
+   ========================================================================== */
+.container {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: var(--content-max);
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+/* ==========================================================================
+   7. Accesibilidad utilitaria
+   ========================================================================== */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -60px;
+  z-index: 100;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  transition: top var(--motion-fast) var(--ease);
+}
+
+.skip-link:focus {
+  top: var(--space-4);
+}
+
+/* ==========================================================================
+   8. REVELADOS al scroll (Reveal) — sistema 002
+   El estado inicial oculto SÓLO se aplica con JS (`html.js`) y sin movimiento
+   reducido, de modo que sin JS o con `prefers-reduced-motion` el contenido está
+   siempre visible (research R4, FR-009).
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity var(--motion-reveal) var(--ease),
+      transform var(--motion-reveal) var(--ease);
+    will-change: opacity, transform;
+  }
+
+  html.js .reveal.reveal--in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   9. MOVIMIENTO reducido — anula toda animación no esencial (FR-009)
+   Cubre Reveal, StatFigure y la carga del hero mostrando el estado final.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

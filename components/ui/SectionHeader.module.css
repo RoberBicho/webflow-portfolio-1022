@@ -1,0 +1,40 @@
+.head {
+  max-width: 64ch;
+  margin-bottom: var(--space-7);
+}
+
+.center {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.eyebrow {
+  margin-bottom: var(--space-2);
+}
+
+.title {
+  font-size: var(--fs-h2);
+  margin: 0 0 var(--space-3);
+}
+
+.kicker {
+  font-size: var(--fs-lede);
+  line-height: 1.5;
+  color: var(--color-ink-2);
+  margin: 0;
+  max-width: 60ch;
+}
+
+.center .kicker {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.onDeep .title {
+  color: var(--color-on-deep);
+}
+
+.onDeep .kicker {
+  color: var(--color-on-deep-2);
+}

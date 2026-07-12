@@ -1,0 +1,18 @@
+# Redirecciones 301 de URLs Webflow (.html) → rutas limpias (Netlify).
+# Fuente de verdad: specs/001-webflow-nextjs-migration/contracts/routes.md
+# Con output:'export' redirects() de Next no se ejecuta en runtime; este
+# fichero (y vercel.json) es el que aplica en producción. Sensible a mayúsculas.
+/index.html                                          /                                            301
+/trayectoria.html                                    /trayectoria                                 301
+/proyectos.html                                      /proyectos                                   301
+/librosRecomendados.html                             /libros-recomendados                         301
+/gestionDeportiva.html                               /gestion-deportiva                           301
+/blog.html                                           /blog                                        301
+/marketing.html                                      /marketing                                   301
+/error404.html                                       /404                                         301
+/balance-competitivo.html                            /blog/balance-competitivo                    301
+/deporte-como-experiencia-deportiva.html             /blog/deporte-como-experiencia-deportiva     301
+/modelos-de-organizacion-deportiva.html              /blog/modelos-de-organizacion-deportiva      301
+/gestion-deportiva-profesionalizacion-deporte.html   /blog/profesionalizacion-del-deporte         301
+/transformacion-digital-en-el-deporte.html           /blog/transformacion-digital-en-el-deporte   301
+/webflow-netlify.html                                /blog/publicar-webflow-en-netlify            301

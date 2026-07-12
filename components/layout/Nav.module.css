@@ -1,0 +1,159 @@
+/* Nav — sistema 002. Barra sólida sticky, marca a la izquierda, menú a la
+   derecha, CTA en ámbar. Conserva la lógica responsive/accesible de 001. */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: color-mix(in srgb, var(--color-paper) 88%, transparent);
+  backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.inner {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: var(--content-max);
+  min-height: 64px;
+  padding: var(--space-3) var(--gutter);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+/* ---- Marca ---- */
+.brand {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+  text-decoration: none;
+  color: var(--color-ink);
+}
+
+.brandName {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.brandTag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+  margin-top: 3px;
+}
+
+/* ---- Menú ---- */
+.menu {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.link {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--color-ink-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-utility);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color var(--motion-fast) var(--ease),
+    background-color var(--motion-fast) var(--ease);
+}
+
+.link:hover {
+  color: var(--color-ink);
+  background-color: var(--color-paper-2);
+}
+
+.link[aria-current='page'] {
+  color: var(--color-accent);
+}
+
+.cta {
+  margin-left: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: var(--fs-utility);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform var(--motion-fast) var(--ease),
+    background-color var(--motion-fast) var(--ease);
+}
+
+.cta:hover {
+  background-color: color-mix(in srgb, var(--color-accent) 82%, #000);
+  transform: translateY(-1px);
+}
+
+/* ---- Hamburguesa: oculta en escritorio, visible < 991px ---- */
+.toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.toggleBar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-ink);
+  border-radius: 2px;
+}
+
+@media screen and (max-width: 991px) {
+  .toggle {
+    display: flex;
+    order: 3;
+  }
+
+  .menu {
+    order: 4;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-1);
+    padding: var(--space-4) var(--gutter) var(--space-6);
+    background-color: var(--color-paper);
+    border-bottom: 1px solid var(--color-line);
+    display: none;
+  }
+
+  .menuOpen {
+    display: flex;
+  }
+
+  .link,
+  .cta {
+    margin: 0;
+    text-align: center;
+    padding: var(--space-3);
+  }
+
+  .cta {
+    margin-top: var(--space-2);
+  }
+}

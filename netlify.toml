@@ -1,0 +1,9 @@
+# Configuración de build para Netlify.
+# Las redirecciones 301 se aplican vía public/_redirects (copiado a la raíz del
+# publish dir). Fuente de verdad del mapa: specs/.../contracts/routes.md
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "20"
