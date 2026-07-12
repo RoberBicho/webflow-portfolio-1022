@@ -58,7 +58,7 @@ const SECTIONS: Section[] = [
   {
     title: 'Tecnología',
     paragraph:
-      'Las herramientas tecnológicas son un apoyo imprescindible para poder centrarse en las cosas que realmente aportan valor. Conocer y aplicar cuales son las necesarias en cada momento. Un ejemplo real es el liderazgo de GS360play, plataforma de streaming al servicio de entidades deportivas.',
+      'Las herramientas tecnológicas son un apoyo imprescindible para poder centrarse en las cosas que realmente aportan valor. Conocer y aplicar cuales son las necesarias en cada momento.',
     img: '/assets/img/gd-herramientas-tecnologicas.jpg',
   },
   {

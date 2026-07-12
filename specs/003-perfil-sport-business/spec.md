@@ -4,7 +4,7 @@
 
 **Created**: 2026-07-12
 
-**Status**: Implementado (2026-07-12) — contenido provisional pendiente de afinar: métricas de GS360play, ficha de AMS y redacción definitiva de funciones de HubIN (FR-020)
+**Status**: Implementado (2026-07-12). GS360play **retirado por confidencialidad** a petición del titular (restaurable — ver comentario en `app/proyectos/page.tsx`). Contenido provisional pendiente de afinar: ficha de AMS, Sport Funnel y redacción definitiva de funciones de HubIN (FR-020)
 
 **Input**: User description: "Actualización de perfil profesional y proyectos de negocio deportivo (feature 003), tras el rediseño visual (002). Corregir la información profesional desactualizada de la web y ampliarla con la trayectoria de sport business, cerrando el arco narrativo 'del parqué a la dirección' en el presente."
 

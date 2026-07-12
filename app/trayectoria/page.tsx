@@ -29,7 +29,7 @@ const EXPERIENCIAS: TLItem[] = [
     title: 'Project Manager & Sport Business Consultant',
     // Funciones provisionales (se refinarán con un nuevo informe — spec 003 FR-006).
     lines: [
-      'Liderazgo de la plataforma de streaming GS360play',
+      'Dirección de producto y automatizaciones para el deporte',
       'Diseño y coordinación de proyectos para entidades deportivas',
       'Coordinación del Galicia Sportech Congress',
     ],

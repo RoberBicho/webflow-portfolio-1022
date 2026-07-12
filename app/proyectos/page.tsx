@@ -9,7 +9,7 @@ import styles from './proyectos.module.css';
 export const metadata: Metadata = pageMetadata({
   title: 'Proyectos',
   description:
-    'Proyectos de negocio deportivo (AMS, GS360play, Galicia Sportech Congress) y de software (Angular, Node.js, GraphQL).',
+    'Proyectos de negocio deportivo (AMS, Galicia Sportech Congress, Sport Funnel) y de software (Angular, Node.js, GraphQL).',
   path: '/proyectos',
 });
 
@@ -33,8 +33,8 @@ type Project = {
 
 /**
  * Proyectos de negocio deportivo (spec 003 FR-013), por prioridad. Copy
- * provisional donde faltan datos (AMS, métricas de GS360play); se afinará con
- * el material del titular sin enlaces rotos ni imágenes vacías (FR-015/FR-020).
+ * provisional donde faltan datos (AMS, Sport Funnel…); se afinará con el
+ * material del titular sin enlaces rotos ni imágenes vacías (FR-015/FR-020).
  */
 const BUSINESS_PROJECTS: Project[] = [
   {
@@ -45,14 +45,8 @@ const BUSINESS_PROJECTS: Project[] = [
       'Sistema de gestión para entidades deportivas que centraliza datos de deportistas, rendimiento y operativa en una única herramienta.',
     status: 'provisional',
   },
-  {
-    category: 'negocio',
-    title: 'GS360play',
-    role: 'Liderazgo de plataforma',
-    description:
-      'Plataforma de streaming al servicio de clubes y entidades deportivas para emitir y dar valor a sus eventos.',
-    status: 'provisional',
-  },
+  // GS360play retirado por confidencialidad (a petición del titular).
+  // Reintroducir como proyecto de negocio cuando se autorice su publicación.
   {
     category: 'negocio',
     title: 'Galicia Sportech Congress',
