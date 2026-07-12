@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: '%s | Roberto Sanchez',
   },
   description:
-    'This is Roberto Sánchez. Desarrollador de negocio y ex-jugador de balonmano. Libros recomendados, entradas de blog deportivo y marketing.',
+    'Roberto Sánchez, Sport Business Consultant y Project Manager. Ex jugador profesional de balonmano que hoy profesionaliza entidades deportivas uniendo estrategia, tecnología y automatización.',
   verification: {
     google: 'w5iYOjErHK4OFM0bOg2_VoStnfdWFWZ38bYaQCLs_Ac',
   },

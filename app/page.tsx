@@ -12,7 +12,7 @@ import styles from './page.module.css';
 export const metadata: Metadata = pageMetadata({
   title: 'Roberto Sanchez Portfolio',
   description:
-    'This is Roberto Sánchez. Desarrollador de negocio y ex-jugador de balonmano. Libros recomendados, entradas de blog deportivo y marketing.',
+    'Roberto Sánchez, Sport Business Consultant y Project Manager. Ex jugador profesional de balonmano que hoy ayuda a clubes y entidades deportivas a profesionalizarse uniendo estrategia, tecnología y automatización.',
   path: '/',
   absoluteTitle: true,
 });
@@ -28,9 +28,9 @@ const ROLES = ['Sport Business Consultant', 'Project Manager', 'Experto en autom
  * FR-008). El conteo animado lo hace StatFigure; etiquetas afinables.
  */
 const FIGURES = [
-  { value: 500, suffix: '', label: 'asistentes en el congreso que coordiné' },
-  { value: 30, suffix: '+', label: 'ponentes en la sala de innovación que dirigí' },
-  { value: 10, suffix: '+', label: 'años de deporte de élite' },
+  { value: 500, suffix: '', label: 'asistentes reunidos en el congreso' },
+  { value: 30, suffix: '+', label: 'ponentes coordinados en innovación' },
+  { value: 10, suffix: '+', label: 'años al máximo nivel' },
 ];
 
 /** Tarjetas de "Qué puedo ofrecer" (← index.html #cards-section). */
@@ -38,19 +38,19 @@ const CARDS = [
   {
     icon: '/assets/img/card-logica-negocio.png',
     title: 'Lógica de negocio',
-    text: 'La formación en software y administración de empresas me ha ayudado a aumentar la capacidad de codificar las reglas del mundo real.',
+    text: 'Formación en administración de empresas y software para traducir la realidad de cada organización en decisiones y reglas de negocio accionables.',
     tags: ['Lean Startup', 'Marketing digital', 'Análisis del entorno', 'Transformación digital'],
   },
   {
     icon: '/assets/img/card-soft-skills.png',
     title: 'Soft skills',
-    text: 'Buscador de buen ambiente, trabajo en equipo y honestidad me convierten en un amante de las relaciones interpersonales. Fundamentales en el mundo en el que vivimos.',
+    text: 'Buen ambiente, trabajo en equipo y honestidad. Cuido las relaciones y la comunicación porque son las que hacen que los proyectos —y los equipos— funcionen.',
     tags: ['Facilitador digital', 'Scrum', 'Metodologías ágiles'],
   },
   {
     icon: '/assets/img/card-software.png',
     title: 'Software',
-    text: 'Con un perfil junior pero con una curva de aprendizaje rápida, puedo proporcionar apoyo técnico suficiente en muchos proyectos.',
+    text: 'Perfil técnico con una curva de aprendizaje rápida: aporto el criterio para conectar negocio y desarrollo, y llevar los proyectos del concepto a la ejecución.',
     tags: ['Angular', 'TypeScript', 'Node.js', 'SQL'],
   },
 ];
@@ -172,9 +172,8 @@ export default function HomePage() {
           ))}
         </ul>
         <p className={styles.heroLede}>
-          Del rendimiento deportivo de élite a la consultoría de negocio deportivo: hoy ayudo a
-          profesionalizar entidades deportivas combinando estrategia de negocio, tecnología y
-          automatización.
+          Del rendimiento de élite a la dirección de negocio: ayudo a clubes y entidades deportivas
+          a dar el salto y profesionalizarse, combinando estrategia, tecnología y automatización.
         </p>
 
         <div className={styles.heroFigures}>
@@ -235,9 +234,9 @@ export default function HomePage() {
             <p className="eyebrow">Qué puedo ofrecer</p>
             <h2 className={styles.sectionTitle}>Visión conjunta de negocio y tecnología</h2>
             <p className="lede">
-              Trabajo en equipo, motivación y creatividad, con una visión conjunta de
-              administración, ventas, comunicación, lógica de negocio y programación en proyectos
-              TIC.
+              Una mirada que une administración, ventas, comunicación, lógica de negocio y
+              tecnología para sacar adelante proyectos TIC con equipo, criterio y foco en el
+              resultado.
             </p>
           </header>
           <Reveal className={styles.cardsGrid}>
@@ -306,7 +305,7 @@ export default function HomePage() {
         <div className={styles.wrap}>
           <header className={styles.sectionHead}>
             <p className="eyebrow">Referencias</p>
-            <h2 className={styles.sectionTitle}>¿Qué piensan los demás?</h2>
+            <h2 className={styles.sectionTitle}>Lo que dicen quienes han trabajado conmigo</h2>
           </header>
           <Reveal>
             <QuoteList quotes={REFERENCES} />
