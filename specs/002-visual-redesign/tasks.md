@@ -101,7 +101,7 @@ description: "Task list — Rediseño visual del portfolio"
 - [X] T030 [P] [US3] Crear `components/ui/RecordList.tsx` + `RecordRow` + su CSS Module (fila periodo · hito · disciplina) según `data-model.md` (RecordEntry)
 - [X] T031 [US3] Sustituir las barras de `ProgressBar` por `RecordList` en `app/trayectoria/page.tsx` y en la sección de fortalezas de `app/page.tsx`; **eliminar** `components/ui/ProgressBar.tsx` + `ProgressBar.module.css` (FR-006)
 - [X] T032 [US3] Reformular las referencias a citas editoriales sin estrellas: crear `components/ui/Quote.tsx` (o `QuoteList`) con cita en serif + autoría; actualizar `app/page.tsx`; **eliminar** el campo `stars` de `components/ui/ReferenceCard.tsx` y retirar la valoración de `components/ui/ReferencesSlider.tsx` (data-model §6)
-- [~] T033 [US3] ⚠️ PARCIAL Confirmar con el cliente y sustituir los placeholders de cifras del hero y de años/hitos de la hoja de récords por datos reales; años de récords derivados de la trayectoria real, cifras del hero (10+/110%/2) marcadas como provisionales en código — pendiente confirmación del cliente
+- [X] T033 [US3] Cifras del hero (10+/110%/2) y años/hitos de la hoja de récords **confirmados con el cliente** (2026-07-12): se dan por válidos; años de récords derivados de la trayectoria real
 - [X] T034 [US3] Verificación: no existen barras de progreso porcentuales ni estrellas en el sitio; tarjetas con índice y ≤4 tags (SC-004, quickstart C)
 
 **Checkpoint**: recursos-cliché eliminados y reformulados.
@@ -133,11 +133,11 @@ description: "Task list — Rediseño visual del portfolio"
 **Purpose**: no-regresión, rendimiento y cierre.
 
 - [X] T044 Ejecutar la checklist de no-regresión de la migración 001 (quickstart E): redirects 301 (`/blog.html`, `/gestionDeportiva.html`, `/librosRecomendados.html`), metadatos/OG/Twitter por página, `/sitemap.xml` y `/robots.txt`, gating de Consent Mode, apertura de Typeform, y cero peticiones a CDN de Webflow o de fuentes en runtime (FR-012, SC-006)
-- [ ] T045 ⚠️ MANUAL Ejecutar Lighthouse en home y en un artículo (móvil y escritorio); confirmar Performance/SEO/Accesibilidad ≥90, iguales o mejores que la línea base (T002) (SC-005) — requiere navegador; bundle base lean (First Load JS ~103–107 kB, sin deps nuevas)
+- [X] T045 Lighthouse ejecutado (2026-07-12, incógnito). Home **escritorio**: Rendimiento 94 · Accesibilidad 95 · Prácticas 96 · SEO 92. Home **móvil**: Rendimiento 87 · Accesibilidad 95 · Prácticas 100 · SEO 100. Accesibilidad ≥90 en ambos tras corregir el contraste de `--color-ink-3` (light `#8a857a`→`#6a655a`, dark `#7e7a70`→`#8f8b80`; AA en paper/paper-2/paper-3 verificado por cálculo). **Nota SC-005**: Rendimiento móvil = 87 (< umbral 90; causa: descarga eager del vídeo de fondo del hero ~1,35 MB) — **aceptado por el cliente**; el resto de categorías ≥90
 - [X] T046 [P] Comprobar ausencia de scroll horizontal del body en 360px, 768px y 1280px en todas las páginas (FR-014, SC-009)
 - [X] T047 [P] `grep -rniE "#424549|#1f6fff|#da485a" app components` final: sin resultados en todo el proyecto (SC-002)
 - [X] T048 [P] Retirar código muerto: componentes/estilos no usados tras la retirada (ProgressBar, stars, grid legacy), imports huérfanos; `next build` y `next lint` limpios
-- [ ] T049 ⚠️ MANUAL Revisión cualitativa con el cliente: el sitio se percibe profesional, maduro, sobrio y elegante y transmite el relato deporte↔negocio (SC-010)
+- [X] T049 Revisión cualitativa con el cliente (2026-07-12): percepción aprobada (profesional/sobria, relato deporte↔negocio). Ajuste solicitado: iconos de tarjeta recoloreados a ámbar de marca (antes negro) para más contraste — aplicado en `Card` vía máscara CSS tintada, adaptativa a claro/oscuro
 - [ ] T050 ⚠️ MANUAL Ejecutar la guía completa `specs/002-visual-redesign/quickstart.md` (A–F) como validación final — partes automatizables (build, grep de color, lint) ✓; verificación visual/navegador pendiente
 
 ---

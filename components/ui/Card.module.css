@@ -34,8 +34,11 @@
 
 .icon {
   width: 44px;
-  height: auto;
-  opacity: 0.9;
+  height: 44px;
+  /* Iconos line-art monocromos → tinte de marca vía máscara (se adapta a claro/oscuro). */
+  background-color: var(--color-accent);
+  -webkit-mask: var(--icon-url) no-repeat center / contain;
+  mask: var(--icon-url) no-repeat center / contain;
 }
 
 .title {

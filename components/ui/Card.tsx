@@ -1,4 +1,4 @@
-import { Picture } from './Picture';
+import type { CSSProperties } from 'react';
 import styles from './Card.module.css';
 
 type CardProps = {
@@ -27,7 +27,19 @@ export function Card({ index, icon, iconWidth = 44, title, text, tags = [] }: Ca
             {String(index).padStart(2, '0')}
           </span>
         )}
-        {icon && <Picture src={icon} alt="" width={iconWidth} className={styles.icon} />}
+        {icon && (
+          <span
+            className={styles.icon}
+            aria-hidden="true"
+            style={
+              {
+                '--icon-url': `url(${icon})`,
+                width: iconWidth,
+                height: iconWidth,
+              } as CSSProperties
+            }
+          />
+        )}
       </div>
       <h3 className={styles.title}>{title}</h3>
       <p className={styles.text}>{text}</p>

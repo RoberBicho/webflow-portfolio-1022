@@ -14,7 +14,7 @@
   --color-paper-3: #eae6dc; /* superficie hundida */
   --color-ink: #1a1815; /* texto principal (casi-negro cálido) */
   --color-ink-2: #57524a; /* texto secundario (slate cálido) */
-  --color-ink-3: #8a857a; /* meta / captions (uso decorativo/grande) */
+  --color-ink-3: #6a655a; /* meta / captions (AA 4.5:1 sobre paper/paper-2/paper-3) */
   --color-line: #e2ddd1; /* hairlines / bordes */
 
   /* ---- Color: acento y petróleo ---- */
@@ -93,7 +93,7 @@
     --color-paper-3: #232825;
     --color-ink: #f1eee6;
     --color-ink-2: #aba79c;
-    --color-ink-3: #7e7a70;
+    --color-ink-3: #8f8b80;
     --color-line: #2b302c;
     --color-accent: #e19446;
     --color-accent-soft: #33261a;
@@ -112,7 +112,7 @@
   --color-paper-3: #232825;
   --color-ink: #f1eee6;
   --color-ink-2: #aba79c;
-  --color-ink-3: #7e7a70;
+  --color-ink-3: #8f8b80;
   --color-line: #2b302c;
   --color-accent: #e19446;
   --color-accent-soft: #33261a;
@@ -129,7 +129,7 @@
   --color-paper-3: #eae6dc;
   --color-ink: #1a1815;
   --color-ink-2: #57524a;
-  --color-ink-3: #8a857a;
+  --color-ink-3: #6a655a;
   --color-line: #e2ddd1;
   --color-accent: #b4601c;
   --color-accent-soft: #f3e4d2;
