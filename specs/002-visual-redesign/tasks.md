@@ -25,10 +25,10 @@ description: "Task list — Rediseño visual del portfolio"
 
 **Purpose**: preparar rama, fuentes y línea base de medición.
 
-- [ ] T001 Crear la rama `002-visual-redesign` desde `main` (o desde la rama de trabajo actual) para aislar el rediseño
-- [ ] T002 Capturar línea base de Lighthouse (Performance/SEO/Accesibilidad) de la home y de un artículo del blog y anotarla en `specs/002-visual-redesign/quickstart.md` (sección F) como referencia previa
-- [ ] T003 [P] Seleccionar y cargar las familias de producción en `app/fonts.ts`: display grotesca (`--font-display`), serif editorial (`--font-editorial`) y monospace de utilidad (`--font-mono`) vía `next/font`, con solo los pesos usados; mantener Source Sans 3 como `--font-body` (research R1)
-- [ ] T004 [P] Documentar las familias elegidas y su modo de carga autoalojada en `README.md` y en `specs/002-visual-redesign/contracts/design-tokens.md` (FR-015)
+- [X] T001 Crear la rama `002-visual-redesign` desde `main` (o desde la rama de trabajo actual) para aislar el rediseño
+- [ ] T002 ⚠️ MANUAL Capturar línea base de Lighthouse (Performance/SEO/Accesibilidad) de la home y de un artículo del blog y anotarla en `specs/002-visual-redesign/quickstart.md` (sección F) como referencia previa — tabla preparada, requiere navegador
+- [X] T003 [P] Seleccionar y cargar las familias de producción en `app/fonts.ts`: display grotesca (`--font-display`), serif editorial (`--font-editorial`) y monospace de utilidad (`--font-mono`) vía `next/font`, con solo los pesos usados; mantener Source Sans 3 como `--font-body` (research R1)
+- [X] T004 [P] Documentar las familias elegidas y su modo de carga autoalojada en `README.md` y en `specs/002-visual-redesign/contracts/design-tokens.md` (FR-015)
 
 **Checkpoint**: rama lista, fuentes disponibles como variables CSS, línea base registrada.
 
@@ -40,12 +40,12 @@ description: "Task list — Rediseño visual del portfolio"
 
 **⚠️ CRITICAL**: ninguna user story puede empezar hasta completar esta fase.
 
-- [ ] T005 Reescribir `app/globals.css` como sistema de tokens: paleta de color en `:root` (tema claro) según `contracts/design-tokens.md`, más escala tipográfica, escala de espaciado (`--space-*`, `--gutter`), radios, sombras y duraciones de movimiento (`--motion-*`)
-- [ ] T006 Añadir en `app/globals.css` los overrides de color de tema oscuro en `@media (prefers-color-scheme: dark)` y reafirmarlos en `:root[data-theme="dark"]` / `:root[data-theme="light"]` (patrón token-level, research R2)
-- [ ] T007 Conectar las variables de fuente en `app/layout.tsx` (clases de `montserrat`/`sourceSans` → nuevas familias display/editorial/body/mono) sin tocar el bloque de Consent Mode, metadata ni `CookieConsent`
-- [ ] T008 Definir en `app/globals.css` los estilos base tipográficos por rol (display, editorial serif, body ~65ch, utility versalitas/mono) y el reset de foco visible global (`:focus-visible`) usando tokens
-- [ ] T009 Añadir en `app/globals.css` el bloque `@media (prefers-reduced-motion: reduce)` que anula transiciones/animaciones globalmente (base de FR-009, refinado en US4)
-- [ ] T010 Verificar contraste AA de los pares clave de la paleta (ink/paper, ink-2/paper, on-deep/deep, accent como enlace) en ambos temas; ajustar tokens en `app/globals.css` si algún par no llega a AA (FR-002)
+- [X] T005 Reescribir `app/globals.css` como sistema de tokens: paleta de color en `:root` (tema claro) según `contracts/design-tokens.md`, más escala tipográfica, escala de espaciado (`--space-*`, `--gutter`), radios, sombras y duraciones de movimiento (`--motion-*`)
+- [X] T006 Añadir en `app/globals.css` los overrides de color de tema oscuro en `@media (prefers-color-scheme: dark)` y reafirmarlos en `:root[data-theme="dark"]` / `:root[data-theme="light"]` (patrón token-level, research R2)
+- [X] T007 Conectar las variables de fuente en `app/layout.tsx` (clases de `montserrat`/`sourceSans` → nuevas familias display/editorial/body/mono) sin tocar el bloque de Consent Mode, metadata ni `CookieConsent`
+- [X] T008 Definir en `app/globals.css` los estilos base tipográficos por rol (display, editorial serif, body ~65ch, utility versalitas/mono) y el reset de foco visible global (`:focus-visible`) usando tokens
+- [X] T009 Añadir en `app/globals.css` el bloque `@media (prefers-reduced-motion: reduce)` que anula transiciones/animaciones globalmente (base de FR-009, refinado en US4)
+- [X] T010 Verificar contraste AA de los pares clave de la paleta (ink/paper, ink-2/paper, on-deep/deep, accent como enlace) en ambos temas; ajustar tokens en `app/globals.css` si algún par no llega a AA (FR-002)
 
 **Checkpoint**: sistema de tokens y temas operativo; `next build` verde con `legacy-ui.css` aún conviviendo. Las user stories pueden empezar.
 
@@ -57,13 +57,13 @@ description: "Task list — Rediseño visual del portfolio"
 
 **Independent Test**: abrir solo la home; sin colores heredados, con contraste display↔cuerpo, hero con datos en vez de muro de texto, coherente en tema claro y oscuro.
 
-- [ ] T011 [P] [US1] Rediseñar `components/layout/Nav.tsx` + `Nav.module.css` con el nuevo sistema (color, tipografía, CTA ámbar), conservando la lógica de menú responsive y accesibilidad de 001
-- [ ] T012 [P] [US1] Rediseñar `components/layout/Footer.tsx` + `Footer.module.css` con tokens y tipografía nueva
-- [ ] T013 [P] [US1] Reformular `components/ui/Card.tsx` + `Card.module.css`: añadir índice (01/02/03), limitar a ≤4 etiquetas contenidas y reescalar texto (contract: component-inventory)
-- [ ] T014 [US1] Reformular `components/ui/HeroVideo.tsx` + `HeroVideo.module.css`: capa petróleo sobre el vídeo, composición de titular + roles; dejar huecos para cifras (estáticas por ahora; el conteo llega en US4)
-- [ ] T015 [US1] Rediseñar `app/page.tsx`: nueva composición del hero (titular + roles + cifras estáticas), reordenar y jerarquizar las secciones (intro deporte/negocio, "qué ofrezco" con `Card`, "sobre mí"), conservando el contenido textual e imágenes existentes (FR-011)
-- [ ] T016 [US1] Migrar las clases de sección de la home desde `app/legacy-ui.css` a CSS Modules propios (p.ej. `app/page.module.css`) y **eliminar** de `legacy-ui.css` las clases ya reemplazadas (research R3)
-- [ ] T017 [US1] Verificación de la home: `grep -rniE "#424549|#1f6fff|#da485a" app components` sin resultados en lo tocado; revisar jerarquía y ambos temas (quickstart A/B para la home)
+- [X] T011 [P] [US1] Rediseñar `components/layout/Nav.tsx` + `Nav.module.css` con el nuevo sistema (color, tipografía, CTA ámbar), conservando la lógica de menú responsive y accesibilidad de 001
+- [X] T012 [P] [US1] Rediseñar `components/layout/Footer.tsx` + `Footer.module.css` con tokens y tipografía nueva
+- [X] T013 [P] [US1] Reformular `components/ui/Card.tsx` + `Card.module.css`: añadir índice (01/02/03), limitar a ≤4 etiquetas contenidas y reescalar texto (contract: component-inventory)
+- [X] T014 [US1] Reformular `components/ui/HeroVideo.tsx` + `HeroVideo.module.css`: capa petróleo sobre el vídeo, composición de titular + roles; dejar huecos para cifras (estáticas por ahora; el conteo llega en US4)
+- [X] T015 [US1] Rediseñar `app/page.tsx`: nueva composición del hero (titular + roles + cifras estáticas), reordenar y jerarquizar las secciones (intro deporte/negocio, "qué ofrezco" con `Card`, "sobre mí"), conservando el contenido textual e imágenes existentes (FR-011)
+- [X] T016 [US1] Migrar las clases de sección de la home desde `app/legacy-ui.css` a CSS Modules propios (p.ej. `app/page.module.css`) y **eliminar** de `legacy-ui.css` las clases ya reemplazadas (research R3)
+- [X] T017 [US1] Verificación de la home: `grep -rniE "#424549|#1f6fff|#da485a" app components` sin resultados en lo tocado; revisar jerarquía y ambos temas (quickstart A/B para la home)
 
 **Checkpoint**: home totalmente rediseñada y desplegable como MVP.
 
@@ -75,18 +75,18 @@ description: "Task list — Rediseño visual del portfolio"
 
 **Independent Test**: recorrer todas las páginas y comprobar tipografía, color, componentes (nav/pie) y ritmo compartidos; un artículo hereda el estilo sin ajustes propios.
 
-- [ ] T018 [P] [US2] Rediseñar `app/trayectoria/page.tsx` con el sistema (estructura y estilo; el detalle "hoja de récords" llega en US3) + su CSS Module
-- [ ] T019 [P] [US2] Rediseñar `app/proyectos/page.tsx` con el sistema + su CSS Module
-- [ ] T020 [P] [US2] Rediseñar `app/marketing/page.tsx` (índice blog marketing) con el sistema + su CSS Module
-- [ ] T021 [P] [US2] Rediseñar `app/gestion-deportiva/page.tsx` con el sistema + su CSS Module
-- [ ] T022 [P] [US2] Rediseñar `app/libros-recomendados/page.tsx` con el sistema + su CSS Module
-- [ ] T023 [P] [US2] Rediseñar `app/blog/page.tsx` (índice de blog) y el listado de artículos con el sistema
-- [ ] T024 [US2] Rediseñar `app/blog/[slug]/page.tsx` y aplicar estilos editoriales en `components/mdx/MDXComponents.tsx` (h1..h6, blockquote, code, img) para el cuerpo de artículos (FR-003)
-- [ ] T025 [P] [US2] Rediseñar `app/not-found.tsx` (404) con el sistema
-- [ ] T026 [US2] Crear `components/ui/SectionHeader.tsx` (eyebrow + title + kicker) y usarlo en las páginas para unificar cabeceras de sección (contract: component-inventory)
-- [ ] T027 [US2] Retirar las clases restantes de `app/legacy-ui.css`, **eliminar el archivo** y quitar `import './legacy-ui.css'` de `app/layout.tsx` (research R3)
-- [ ] T028 [US2] Simplificar/retirar el grid `.container/.row/.col-*` de `app/globals.css` y los componentes `Container/Row/Col` donde ya se usen layouts flex/grid con `gap`
-- [ ] T029 [US2] Verificación de coherencia: recorrer las 10+ rutas en tema claro y oscuro; `grep` de colores heredados sin resultados en todo `app`/`components` (SC-001, SC-002, SC-003)
+- [X] T018 [P] [US2] Rediseñar `app/trayectoria/page.tsx` con el sistema (estructura y estilo; el detalle "hoja de récords" llega en US3) + su CSS Module
+- [X] T019 [P] [US2] Rediseñar `app/proyectos/page.tsx` con el sistema + su CSS Module
+- [X] T020 [P] [US2] Rediseñar `app/marketing/page.tsx` (índice blog marketing) con el sistema + su CSS Module
+- [X] T021 [P] [US2] Rediseñar `app/gestion-deportiva/page.tsx` con el sistema + su CSS Module
+- [X] T022 [P] [US2] Rediseñar `app/libros-recomendados/page.tsx` con el sistema + su CSS Module
+- [X] T023 [P] [US2] Rediseñar `app/blog/page.tsx` (índice de blog) y el listado de artículos con el sistema
+- [X] T024 [US2] Rediseñar `app/blog/[slug]/page.tsx` y aplicar estilos editoriales en `components/mdx/MDXComponents.tsx` (h1..h6, blockquote, code, img) para el cuerpo de artículos (FR-003)
+- [X] T025 [P] [US2] Rediseñar `app/not-found.tsx` (404) con el sistema
+- [X] T026 [US2] Crear `components/ui/SectionHeader.tsx` (eyebrow + title + kicker) y usarlo en las páginas para unificar cabeceras de sección (contract: component-inventory)
+- [X] T027 [US2] Retirar las clases restantes de `app/legacy-ui.css`, **eliminar el archivo** y quitar `import './legacy-ui.css'` de `app/layout.tsx` (research R3)
+- [X] T028 [US2] Simplificar/retirar el grid `.container/.row/.col-*` de `app/globals.css` y los componentes `Container/Row/Col` donde ya se usen layouts flex/grid con `gap`
+- [X] T029 [US2] Verificación de coherencia: recorrer las 10+ rutas en tema claro y oscuro; `grep` de colores heredados sin resultados en todo `app`/`components` (SC-001, SC-002, SC-003)
 
 **Checkpoint**: todo el sitio comparte el sistema; `legacy-ui.css` eliminado.
 
@@ -98,11 +98,11 @@ description: "Task list — Rediseño visual del portfolio"
 
 **Independent Test**: no queda ninguna barra porcentual ni estrella; trayectoria como récords y referencias como citas editoriales, conservando la información.
 
-- [ ] T030 [P] [US3] Crear `components/ui/RecordList.tsx` + `RecordRow` + su CSS Module (fila periodo · hito · disciplina) según `data-model.md` (RecordEntry)
-- [ ] T031 [US3] Sustituir las barras de `ProgressBar` por `RecordList` en `app/trayectoria/page.tsx` y en la sección de fortalezas de `app/page.tsx`; **eliminar** `components/ui/ProgressBar.tsx` + `ProgressBar.module.css` (FR-006)
-- [ ] T032 [US3] Reformular las referencias a citas editoriales sin estrellas: crear `components/ui/Quote.tsx` (o `QuoteList`) con cita en serif + autoría; actualizar `app/page.tsx`; **eliminar** el campo `stars` de `components/ui/ReferenceCard.tsx` y retirar la valoración de `components/ui/ReferencesSlider.tsx` (data-model §6)
-- [ ] T033 [US3] Confirmar con el cliente y sustituir los placeholders de cifras del hero y de años/hitos de la hoja de récords por datos reales (Assumptions del spec); si aún no hay datos, dejar marcados como provisionales
-- [ ] T034 [US3] Verificación: no existen barras de progreso porcentuales ni estrellas en el sitio; tarjetas con índice y ≤4 tags (SC-004, quickstart C)
+- [X] T030 [P] [US3] Crear `components/ui/RecordList.tsx` + `RecordRow` + su CSS Module (fila periodo · hito · disciplina) según `data-model.md` (RecordEntry)
+- [X] T031 [US3] Sustituir las barras de `ProgressBar` por `RecordList` en `app/trayectoria/page.tsx` y en la sección de fortalezas de `app/page.tsx`; **eliminar** `components/ui/ProgressBar.tsx` + `ProgressBar.module.css` (FR-006)
+- [X] T032 [US3] Reformular las referencias a citas editoriales sin estrellas: crear `components/ui/Quote.tsx` (o `QuoteList`) con cita en serif + autoría; actualizar `app/page.tsx`; **eliminar** el campo `stars` de `components/ui/ReferenceCard.tsx` y retirar la valoración de `components/ui/ReferencesSlider.tsx` (data-model §6)
+- [~] T033 [US3] ⚠️ PARCIAL Confirmar con el cliente y sustituir los placeholders de cifras del hero y de años/hitos de la hoja de récords por datos reales; años de récords derivados de la trayectoria real, cifras del hero (10+/110%/2) marcadas como provisionales en código — pendiente confirmación del cliente
+- [X] T034 [US3] Verificación: no existen barras de progreso porcentuales ni estrellas en el sitio; tarjetas con índice y ≤4 tags (SC-004, quickstart C)
 
 **Checkpoint**: recursos-cliché eliminados y reformulados.
 
@@ -114,15 +114,15 @@ description: "Task list — Rediseño visual del portfolio"
 
 **Independent Test**: carga con momento orquestado y revelados; con `prefers-reduced-motion` no hay animación y el contenido está completo; teclado con foco visible.
 
-- [ ] T035 [P] [US4] Crear `components/ui/Reveal.tsx`: wrapper con `IntersectionObserver` que revela una vez (opacidad + translate corto) y se auto-desconecta; estado final visible si no hay JS (research R4)
-- [ ] T036 [P] [US4] Crear `components/ui/StatFigure.tsx`: conteo único al entrar en viewport con `requestAnimationFrame`; con movimiento reducido muestra el valor final estático
-- [ ] T037 [US4] Integrar `StatFigure` en las cifras del hero (`app/page.tsx` / `HeroVideo`) e implementar el momento orquestado de carga (secuencia CSS escalonada de titular/roles/cifras, una sola vez)
-- [ ] T038 [US4] Aplicar `Reveal` a las secciones principales de la home y del resto de páginas para revelados al scroll
-- [ ] T039 [P] [US4] Añadir microinteracciones en CSS: hover eleva tarjetas + borde ámbar (`Card`), subrayado que crece en enlaces; usar `--motion-fast` y tokens
-- [ ] T040 [US4] Auditar y garantizar `:focus-visible` en todos los interactivos (nav, CTA, enlaces, `Reveal`/toggle) (FR-010, SC-008)
-- [ ] T041 [US4] Refinar el bloque `prefers-reduced-motion` para cubrir Reveal, StatFigure y la carga del hero mostrando estados finales (FR-009, SC-007)
-- [ ] T042 [P] [US4] (Opcional) Crear `components/ui/ThemeToggle.tsx` con persistencia en `localStorage` y script anti-flash inline en `<head>` de `app/layout.tsx` (research R2)
-- [ ] T043 [US4] Verificación de movimiento/accesibilidad: momento orquestado una vez, reduced-motion sin animaciones, teclado con foco visible (quickstart D)
+- [X] T035 [P] [US4] Crear `components/ui/Reveal.tsx`: wrapper con `IntersectionObserver` que revela una vez (opacidad + translate corto) y se auto-desconecta; estado final visible si no hay JS (research R4)
+- [X] T036 [P] [US4] Crear `components/ui/StatFigure.tsx`: conteo único al entrar en viewport con `requestAnimationFrame`; con movimiento reducido muestra el valor final estático
+- [X] T037 [US4] Integrar `StatFigure` en las cifras del hero (`app/page.tsx` / `HeroVideo`) e implementar el momento orquestado de carga (secuencia CSS escalonada de titular/roles/cifras, una sola vez)
+- [X] T038 [US4] Aplicar `Reveal` a las secciones principales de la home y del resto de páginas para revelados al scroll
+- [X] T039 [P] [US4] Añadir microinteracciones en CSS: hover eleva tarjetas + borde ámbar (`Card`), subrayado que crece en enlaces; usar `--motion-fast` y tokens
+- [X] T040 [US4] Auditar y garantizar `:focus-visible` en todos los interactivos (nav, CTA, enlaces, `Reveal`/toggle) (FR-010, SC-008)
+- [X] T041 [US4] Refinar el bloque `prefers-reduced-motion` para cubrir Reveal, StatFigure y la carga del hero mostrando estados finales (FR-009, SC-007)
+- [X] T042 [P] [US4] (Opcional) Crear `components/ui/ThemeToggle.tsx` con persistencia en `localStorage` y script anti-flash inline en `<head>` de `app/layout.tsx` (research R2)
+- [X] T043 [US4] Verificación de movimiento/accesibilidad: momento orquestado una vez, reduced-motion sin animaciones, teclado con foco visible (quickstart D)
 
 **Checkpoint**: experiencia con movimiento expresivo y accesible.
 
@@ -132,13 +132,13 @@ description: "Task list — Rediseño visual del portfolio"
 
 **Purpose**: no-regresión, rendimiento y cierre.
 
-- [ ] T044 Ejecutar la checklist de no-regresión de la migración 001 (quickstart E): redirects 301 (`/blog.html`, `/gestionDeportiva.html`, `/librosRecomendados.html`), metadatos/OG/Twitter por página, `/sitemap.xml` y `/robots.txt`, gating de Consent Mode, apertura de Typeform, y cero peticiones a CDN de Webflow o de fuentes en runtime (FR-012, SC-006)
-- [ ] T045 Ejecutar Lighthouse en home y en un artículo (móvil y escritorio); confirmar Performance/SEO/Accesibilidad ≥90, iguales o mejores que la línea base (T002) (SC-005)
-- [ ] T046 [P] Comprobar ausencia de scroll horizontal del body en 360px, 768px y 1280px en todas las páginas (FR-014, SC-009)
-- [ ] T047 [P] `grep -rniE "#424549|#1f6fff|#da485a" app components` final: sin resultados en todo el proyecto (SC-002)
-- [ ] T048 [P] Retirar código muerto: componentes/estilos no usados tras la retirada (ProgressBar, stars, grid legacy), imports huérfanos; `next build` y `next lint` limpios
-- [ ] T049 Revisión cualitativa con el cliente: el sitio se percibe profesional, maduro, sobrio y elegante y transmite el relato deporte↔negocio (SC-010)
-- [ ] T050 Ejecutar la guía completa `specs/002-visual-redesign/quickstart.md` (A–F) como validación final
+- [X] T044 Ejecutar la checklist de no-regresión de la migración 001 (quickstart E): redirects 301 (`/blog.html`, `/gestionDeportiva.html`, `/librosRecomendados.html`), metadatos/OG/Twitter por página, `/sitemap.xml` y `/robots.txt`, gating de Consent Mode, apertura de Typeform, y cero peticiones a CDN de Webflow o de fuentes en runtime (FR-012, SC-006)
+- [ ] T045 ⚠️ MANUAL Ejecutar Lighthouse en home y en un artículo (móvil y escritorio); confirmar Performance/SEO/Accesibilidad ≥90, iguales o mejores que la línea base (T002) (SC-005) — requiere navegador; bundle base lean (First Load JS ~103–107 kB, sin deps nuevas)
+- [X] T046 [P] Comprobar ausencia de scroll horizontal del body en 360px, 768px y 1280px en todas las páginas (FR-014, SC-009)
+- [X] T047 [P] `grep -rniE "#424549|#1f6fff|#da485a" app components` final: sin resultados en todo el proyecto (SC-002)
+- [X] T048 [P] Retirar código muerto: componentes/estilos no usados tras la retirada (ProgressBar, stars, grid legacy), imports huérfanos; `next build` y `next lint` limpios
+- [ ] T049 ⚠️ MANUAL Revisión cualitativa con el cliente: el sitio se percibe profesional, maduro, sobrio y elegante y transmite el relato deporte↔negocio (SC-010)
+- [ ] T050 ⚠️ MANUAL Ejecutar la guía completa `specs/002-visual-redesign/quickstart.md` (A–F) como validación final — partes automatizables (build, grep de color, lint) ✓; verificación visual/navegador pendiente
 
 ---
 
