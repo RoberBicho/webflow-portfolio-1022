@@ -35,7 +35,7 @@ export default function BlogIndexPage() {
       <PageHero
         eyebrow="Blog deportivo"
         title="Deportes"
-        subtitle="Lee y descubre temas sorprendentes que rodean al mundo del deporte."
+        subtitle="Gestión, organización y negocio del deporte. Ideas y aprendizajes para quienes quieren profesionalizar su entidad deportiva."
       />
 
       <section className={styles.section}>

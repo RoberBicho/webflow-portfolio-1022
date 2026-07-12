@@ -128,7 +128,7 @@ const ESTUDIOS: TLItem[] = [
     title: 'OTRAS FORMACIONES',
     lines: [
       'Desarrollo web',
-      'Dirección de poyectos tecnológicos',
+      'Dirección de proyectos tecnológicos',
       'Metodologías ágiles',
       'Facilitación digital',
     ],
@@ -182,12 +182,12 @@ const STORY = [
   'Durante muchos años he sido jugador profesional de balonmano, llegando a jugar en la máxima categoría de balonmano español, teniendo el placer de ser capitán de un equipo profesional.',
   'Todos estos años he estado compaginando el deporte de alto rendimiento con la formación académica, habiendo finalizado un Grado en ADE y un Postgrado en desarrollo de software y negocio digital, entre otras formaciones adicionales. Llegando incluso a compartir mi tiempo con prácticas en empresa, postgrado y entrenamientos.',
   'Por desgracia, el deporte de alto rendimiento tiene una fecha de caducidad, y yo, he llegado a ella. Todo a causa de las lesiones en mi rodilla.',
-  'Por lo que estoy en desarrollando una carrera laboral diferente que me permita desarrollar todas las habilidades que podido aprender en el deporte hasta ahora. Trabajo en equipo, motivación, creatividad, poder ayudar a los demás desde la humildad... Habilidades que hacen que cada día sea diferente y motivador.',
+  'Por eso he construido una carrera diferente en la que aplico todo lo que el deporte me enseñó: trabajo en equipo, motivación, creatividad y ayudar a los demás desde la humildad. Habilidades que hacen que cada día sea diferente y motivador.',
   'Me gustaría desarrollar estas habilidades con aquellos que apuesten y confíen en mi para crecer juntos, aportando una visión conjunta de administración, ventas, comunicación, lógica de negocio y también programación en proyectos TIC.',
   'Incapaz de desapegarme de lo que ha sido mi vida (el deporte), completé un máster en Gestión empresarial del deporte y hoy trabajo en HubIN como Project Manager y Sport Business Consultant: profesionalizo entidades deportivas combinando negocio, tecnología y automatización. Es mi manera de seguir aportando al deporte desde otro lugar.',
   'Como podéis comprobar, siempre he demostrado un alto sacrificio y compromiso en todo aquello que comienzo. La búsqueda por crecer marca mi camino. Moviéndome siempre entre actividades tanto creativas y flexibles como metodológicas, que exigían un alto grado de agilidad.',
-  'Ante cualquier circunstancia, no dudéis en poneros en contacto conmigo, por teléfono, email o a través de LinkedIn.',
-  'Muchas gracias por prestarme vuestra atención',
+  'Si crees que podemos crear algo juntos, escríbeme sin compromiso por email o LinkedIn. Estaré encantado de escucharte.',
+  'Gracias por tu atención.',
 ];
 
 const TABS: TabItem[] = [

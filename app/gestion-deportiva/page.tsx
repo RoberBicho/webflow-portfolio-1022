@@ -120,8 +120,8 @@ export default function GestionDeportivaPage() {
     <>
       <PageHero
         eyebrow="Gestión deportiva"
-        title="Innovación en valor deportiva"
-        subtitle="Metodología de crecimiento de gestión deportiva. Customer-centric e innovación basada en valor para una buena gestión centrada en crecimiento, experimentación y validación."
+        title="Gestión deportiva basada en valor"
+        subtitle="Una metodología customer-centric para profesionalizar entidades deportivas: crecimiento sostenible, experimentación y validación en el centro de cada decisión."
       />
 
       {SECTIONS.map((s) => (

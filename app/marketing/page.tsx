@@ -35,7 +35,7 @@ export default function MarketingIndexPage() {
       <PageHero
         eyebrow="Blog marketing"
         title="Marketing"
-        subtitle="Lee y descubre algunos temas del marketing digital actual."
+        subtitle="Estrategias, herramientas y aprendizajes de marketing digital que aplico en el día a día."
       />
 
       <section className={styles.section}>
