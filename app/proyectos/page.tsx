@@ -9,7 +9,7 @@ import styles from './proyectos.module.css';
 export const metadata: Metadata = pageMetadata({
   title: 'Proyectos',
   description:
-    'Proyectos de negocio deportivo (AMS, GS360play, Galicia Sportech Congress) y de software (automatización con Make, Angular, Node.js, GraphQL).',
+    'Proyectos de negocio deportivo (AMS, GS360play, Galicia Sportech Congress) y de software (ecosistema de datos de salud con Supabase, automatización con Make, Angular, Node.js, GraphQL).',
   path: '/proyectos',
 });
 
@@ -86,6 +86,14 @@ const BUSINESS_PROJECTS: Project[] = [
 
 /** Proyectos de software (← proyectos.html, grid .grid-2). */
 const SOFTWARE_PROJECTS: Project[] = [
+  {
+    category: 'software',
+    // Proyecto propio del titular: sin restricciones de confidencialidad.
+    title: 'Ecosistema personal de datos de salud',
+    role: 'Proyecto personal',
+    description:
+      'Base de datos en Supabase que centraliza mis datos de salud para una valoración holística: entrenamientos (manuales o importados automáticamente desde Garmin), lectura por OCR con IA de las capturas de la báscula inteligente y analíticas de sangre volcadas desde Excel. Sobre todo ello, un dashboard con IA que visualiza la evolución de cada métrica.',
+  },
   {
     category: 'software',
     // Automatización transversal (no ligada a un producto concreto): se describe
