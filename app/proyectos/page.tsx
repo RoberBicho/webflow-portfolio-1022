@@ -9,7 +9,7 @@ import styles from './proyectos.module.css';
 export const metadata: Metadata = pageMetadata({
   title: 'Proyectos',
   description:
-    'Proyectos de negocio deportivo (AMS, Galicia Sportech Congress, Sport Funnel) y de software (Angular, Node.js, GraphQL).',
+    'Proyectos de negocio deportivo (AMS, GS360play, Galicia Sportech Congress) y de software (automatización con Make, Angular, Node.js, GraphQL).',
   path: '/proyectos',
 });
 
@@ -41,12 +41,23 @@ const BUSINESS_PROJECTS: Project[] = [
     category: 'negocio',
     title: 'AMS — Athlete Management System',
     role: 'Product & Project Manager',
+    // Ficha ampliada con material del titular. Se omiten a propósito el stack y
+    // los partners concretos (wearables, GPS, videoanálisis, nube) por ser
+    // confidenciales; se describen de forma genérica.
     description:
-      'Sistema de gestión para entidades deportivas que centraliza datos de deportistas, rendimiento y operativa en una única herramienta.',
+      'Ecosistema de gestión deportiva impulsado por IA que unifica en una sola plataforma los datos de salud, rendimiento y táctica del deportista. Su núcleo es el «gemelo digital» del jugador: un perfil vivo que apoya la decisión del cuerpo técnico, el seguimiento del club y el autoconocimiento del propio jugador. Filosofía: del dato a la decisión.',
+    status: 'confirmado',
+  },
+  {
+    category: 'negocio',
+    title: 'GS360play',
+    // Restaurado con permiso del titular en versión limitada por confidencialidad:
+    // sin métricas, sin modelo de precios y sin nombre del partner tecnológico.
+    role: 'Product Manager',
+    description:
+      'Servicio de videoanálisis para clubes que quieren dar el salto en su profesionalización. Mediante cámaras y software, los equipos graban, analizan y comparten partidos y entrenamientos de forma sencilla y estructurada.',
     status: 'provisional',
   },
-  // GS360play retirado por confidencialidad (a petición del titular).
-  // Reintroducir como proyecto de negocio cuando se autorice su publicación.
   {
     category: 'negocio',
     title: 'Galicia Sportech Congress',
@@ -73,8 +84,18 @@ const BUSINESS_PROJECTS: Project[] = [
   },
 ];
 
-/** Proyectos de software (← proyectos.html, grid .grid-2). Sin cambios de contenido. */
+/** Proyectos de software (← proyectos.html, grid .grid-2). */
 const SOFTWARE_PROJECTS: Project[] = [
+  {
+    category: 'software',
+    // Automatización transversal (no ligada a un producto concreto): se describe
+    // como capacidad —flujos de trabajo y transformación de datos— sin detallar
+    // procesos internos concretos.
+    title: 'Automatización de flujos y datos con Make',
+    role: 'Diseño e implementación',
+    description:
+      'Automatizaciones con Make (Integromat) para flujos de trabajo y transformación de datos: normalizar y mover información entre bases de datos, hojas de cálculo y herramientas como Airtable, eliminando tareas repetitivas y errores manuales.',
+  },
   {
     category: 'software',
     href: 'https://github.com/RoberSF/AngularApp',

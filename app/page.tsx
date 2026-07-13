@@ -51,7 +51,10 @@ const CARDS = [
     icon: '/assets/img/card-software.png',
     title: 'Software',
     text: 'Perfil técnico con una curva de aprendizaje rápida: aporto el criterio para conectar negocio y desarrollo, y llevar los proyectos del concepto a la ejecución.',
-    tags: ['Angular', 'TypeScript', 'Node.js', 'SQL'],
+    // La Card muestra un máximo de 4 etiquetas: priorizamos el trabajo actual
+    // (Make/automatización/APIs) y mantenemos Node.js como ancla técnica. El
+    // histórico Angular/TypeScript sigue visible en los proyectos de software.
+    tags: ['Make', 'Automatización', 'APIs', 'Node.js'],
   },
 ];
 
