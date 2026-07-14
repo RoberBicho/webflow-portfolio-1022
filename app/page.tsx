@@ -12,7 +12,7 @@ import styles from './page.module.css';
 export const metadata: Metadata = pageMetadata({
   title: 'Roberto Sanchez Portfolio',
   description:
-    'Roberto Sánchez, Sport Business Consultant y Project Manager. Ex jugador profesional de balonmano que hoy ayuda a clubes y entidades deportivas a profesionalizarse uniendo estrategia, tecnología y automatización.',
+    'Roberto Sánchez, Sport Business Consultant y Project Manager. Ex jugador profesional de balonmano (Liga ASOBAL) que hoy ayuda a clubes y entidades deportivas a profesionalizarse uniendo estrategia, tecnología y automatización.',
   path: '/',
   absoluteTitle: true,
 });
@@ -50,7 +50,7 @@ const CARDS = [
   {
     icon: '/assets/img/card-software.png',
     title: 'Software',
-    text: 'Perfil técnico con una curva de aprendizaje rápida: aporto el criterio para conectar negocio y desarrollo, y llevar los proyectos del concepto a la ejecución.',
+    text: 'Perfil híbrido y generalista técnico: aporto el criterio para conectar negocio y desarrollo, y llevar los proyectos del concepto a la ejecución.',
     // La Card muestra un máximo de 4 etiquetas: priorizamos el trabajo actual
     // (Make/automatización/APIs) y mantenemos Node.js como ancla técnica. El
     // histórico Angular/TypeScript sigue visible en los proyectos de software.
@@ -124,7 +124,7 @@ const RECORDS: RecordEntry[] = [
   },
   {
     period: '2022–2025',
-    title: 'Líder de segunda vida y servicio postventa',
+    title: 'Operaciones, postventa y experiencia de cliente (retail phygital)',
     detail: 'Decathlon',
     discipline: 'negocio',
   },
@@ -175,8 +175,8 @@ export default function HomePage() {
           ))}
         </ul>
         <p className={styles.heroLede}>
-          Del rendimiento de élite a la dirección de negocio: ayudo a clubes y entidades deportivas
-          a dar el salto y profesionalizarse, combinando estrategia, tecnología y automatización.
+          Ayudo a clubes y entidades deportivas a profesionalizarse uniendo negocio, tecnología y
+          automatización. Ex jugador profesional de balonmano en la Liga ASOBAL.
         </p>
 
         <div className={styles.heroFigures}>

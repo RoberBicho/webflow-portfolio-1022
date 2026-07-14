@@ -82,6 +82,15 @@ const BUSINESS_PROJECTS: Project[] = [
       'Plan estratégico para la profesionalización y el crecimiento de clubes de balonmano.',
     status: 'provisional',
   },
+  {
+    category: 'negocio',
+    title: 'Demprende Sport',
+    role: 'Fundador',
+    href: 'https://www.demprendesport.es/',
+    description:
+      'Iniciativa emprendedora propia: una consultora que agrupa cinco perfiles clave del deporte —nutrición, preparación física, dirección deportiva, project management y marketing— para que los clubes accedan a asesoramiento profesional mediante una cuota mensual, sin necesidad de incorporar cada perfil en plantilla. Un proyecto en fase temprana que refleja mi visión de profesionalizar entidades deportivas.',
+    status: 'confirmado',
+  },
 ];
 
 /** Proyectos de software (← proyectos.html, grid .grid-2). */

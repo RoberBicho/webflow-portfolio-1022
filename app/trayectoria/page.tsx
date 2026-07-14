@@ -38,12 +38,12 @@ const EXPERIENCIAS: TLItem[] = [
   },
   {
     date: 'Marzo 2022 - 2025',
-    title: 'Líder de segunda vida y servicio postventa',
+    title: 'Gestión de operaciones, postventa y experiencia de cliente · Retail phygital',
     lines: [
-      'Liderazgo de segunda vida y reacondicionado',
-      'Servicio postventa',
-      'Desarrollo de negocio phygital',
-      'Experiencia de cliente',
+      'Puesta en marcha de la estrategia de segunda vida de Decathlon España',
+      'Informatización de la tienda y flujos de trabajo automatizados',
+      'Servicio postventa y experiencia de cliente (P&L de circularidad)',
+      'Referente en segunda vida: 2ª tienda de España en segunda vida de surf, top 5 en recompra de segunda mano y top 10 en venta de material de surf',
     ],
     location: 'Decathlon - Vigo',
   },
@@ -179,7 +179,7 @@ function Timeline({ items }: { items: TLItem[] }) {
 
 const STORY = [
   'Hola! Antes de empezar me gustaría decirte que es un placer que estés leyendo mas sobre mí.',
-  'Durante muchos años he sido jugador profesional de balonmano, llegando a jugar en la máxima categoría de balonmano español, teniendo el placer de ser capitán de un equipo profesional.',
+  'Durante muchos años he sido jugador profesional de balonmano, llegando a jugar en la máxima categoría del balonmano español (Liga ASOBAL) y teniendo el placer de ser capitán de un equipo profesional.',
   'Todos estos años he estado compaginando el deporte de alto rendimiento con la formación académica, habiendo finalizado un Grado en ADE y un Postgrado en desarrollo de software y negocio digital, entre otras formaciones adicionales. Llegando incluso a compartir mi tiempo con prácticas en empresa, postgrado y entrenamientos.',
   'Por desgracia, el deporte de alto rendimiento tiene una fecha de caducidad, y yo, he llegado a ella. Todo a causa de las lesiones en mi rodilla.',
   'Por eso he construido una carrera diferente en la que aplico todo lo que el deporte me enseñó: trabajo en equipo, motivación, creatividad y ayudar a los demás desde la humildad. Habilidades que hacen que cada día sea diferente y motivador.',
