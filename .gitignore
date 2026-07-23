@@ -8,6 +8,13 @@
 # Carpeta de agente — puede contener credenciales/tokens
 .claude/
 
+# Variables de entorno locales (tokens) — no subir
+.env.local
+.env*.local
+
+# Datos personales descargados de LinkedIn (script scripts/linkedin-fetch.mjs)
+content/linkedin/
+
 # Next.js / Node
 node_modules/
 .next/

@@ -5,6 +5,7 @@
   "description": "Portfolio de Roberto Sánchez — migración de Webflow a Next.js",
   "scripts": {
     "dev": "next dev",
+    "linkedin:fetch": "node scripts/linkedin-fetch.mjs",
     "optimize:images": "node scripts/optimize-images.mjs",
     "prebuild": "node scripts/optimize-images.mjs",
     "build": "next build",
