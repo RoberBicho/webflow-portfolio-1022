@@ -12,7 +12,7 @@ import styles from './page.module.css';
 export const metadata: Metadata = pageMetadata({
   title: 'Roberto Sanchez Portfolio',
   description:
-    'Roberto Sánchez, Sport Business Consultant y Project Manager. Ex jugador profesional de balonmano (Liga ASOBAL) que hoy ayuda a clubes y entidades deportivas a profesionalizarse uniendo estrategia, tecnología y automatización.',
+    'Roberto Sánchez, Sport Business Consultant y Project Manager. Ayudo a clubes y entidades deportivas a crecer con estrategia digital, growth, automatización y datos. Ex jugador profesional de balonmano (Liga ASOBAL).',
   path: '/',
   absoluteTitle: true,
 });
@@ -21,7 +21,7 @@ const CV_URL = 'https://drive.google.com/file/d/19-6ylzpN4obAJa3uxMwgpr3WmZ2cMpp
 const LINKEDIN_URL = 'https://www.linkedin.com/in/roberto-sanchez-figueroa/';
 
 /** Roles del hero — posicionamiento sport business actual (spec 003 FR-007). */
-const ROLES = ['Sport Business Consultant', 'Project Manager', 'Experto en automatizaciones'];
+const ROLES = ['Sport Business Consultant', 'Project Manager', 'Growth & Automatización'];
 
 /**
  * Cifras del relato deporte↔negocio con datos reales verificables (spec 003
@@ -175,8 +175,10 @@ export default function HomePage() {
           ))}
         </ul>
         <p className={styles.heroLede}>
-          Ayudo a clubes y entidades deportivas a profesionalizarse uniendo negocio, tecnología y
-          automatización. Ex jugador profesional de balonmano en la Liga ASOBAL.
+          Ayudo a clubes y entidades deportivas a crecer con estrategia, tecnología y datos. No me
+          quedo en el PowerPoint: diseño la estrategia, la monto (Make, APIs, automatización) y hago
+          de puente entre el club y el desarrollo. Ex jugador profesional de balonmano en la Liga
+          ASOBAL.
         </p>
 
         <div className={styles.heroFigures}>
@@ -235,11 +237,11 @@ export default function HomePage() {
         <div className={styles.wrap}>
           <header className={styles.sectionHead}>
             <p className="eyebrow">Qué puedo ofrecer</p>
-            <h2 className={styles.sectionTitle}>Visión conjunta de negocio y tecnología</h2>
+            <h2 className={styles.sectionTitle}>Estrategia, negocio y ejecución técnica — las tres a la vez</h2>
             <p className="lede">
-              Una mirada que une administración, ventas, comunicación, lógica de negocio y
-              tecnología para sacar adelante proyectos TIC con equipo, criterio y foco en el
-              resultado.
+              Lo raro en consultoría deportiva no es saber de negocio o de tecnología por separado,
+              sino unir ambas y además ejecutar. Yo hago las tres: diseño la estrategia, la traduzco
+              a reglas de negocio y la construyo con las herramientas.
             </p>
           </header>
           <Reveal className={styles.cardsGrid}>

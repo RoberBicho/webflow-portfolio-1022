@@ -43,7 +43,7 @@ const EXPERIENCIAS: TLItem[] = [
       'Puesta en marcha de la estrategia de segunda vida de Decathlon España',
       'Informatización de la tienda y flujos de trabajo automatizados',
       'Servicio postventa y experiencia de cliente (P&L de circularidad)',
-      'Referente en segunda vida: 2ª tienda de España en segunda vida de surf, top 5 en recompra de segunda mano y top 10 en venta de material de surf',
+      'Referente en segunda vida: 3ª tienda de España en Segunda Vida facturando menos que las de arriba y top 5 en recompra de segunda mano',
     ],
     location: 'Decathlon - Vigo',
   },
