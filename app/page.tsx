@@ -28,9 +28,9 @@ const ROLES = ['Sport Business Consultant', 'Project Manager', 'Growth & Automat
  * FR-008). El conteo animado lo hace StatFigure; etiquetas afinables.
  */
 const FIGURES = [
-  { value: 500, suffix: '', label: 'asistentes reunidos en el congreso' },
-  { value: 30, suffix: '+', label: 'ponentes coordinados en innovación' },
-  { value: 10, suffix: '+', label: 'años al máximo nivel' },
+  { value: 500, suffix: '', label: 'asistentes reunidos en el congreso Galicia Sportech Congress' },
+  { value: 30, suffix: '+', label: 'ponentes coordinados en innovación en The Way Startup Summit' },
+  { value: 10, suffix: '+', label: 'años de alto nivel de balonmano' },
 ];
 
 /** Tarjetas de "Qué puedo ofrecer" (← index.html #cards-section). */
