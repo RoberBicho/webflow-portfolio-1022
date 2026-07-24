@@ -175,10 +175,10 @@ export default function HomePage() {
           ))}
         </ul>
         <p className={styles.heroLede}>
-          Ayudo a clubes y entidades deportivas a crecer con estrategia, tecnología y datos. No me
-          quedo en el PowerPoint: diseño la estrategia, la monto (Make, APIs, automatización) y hago
-          de puente entre el club y el desarrollo. Ex jugador profesional de balonmano en la Liga
-          ASOBAL.
+          Ayudo a clubes y entidades deportivas a crecer con estrategia, tecnología y datos. Del
+          plan a la ejecución: diseño la estrategia, la construyo con las herramientas necesarias,
+          coordino la puesta en marcha y conecto el club con el desarrollo. Ex jugador profesional
+          de balonmano en la Liga ASOBAL.
         </p>
 
         <div className={styles.heroFigures}>
