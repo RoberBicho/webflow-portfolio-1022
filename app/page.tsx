@@ -17,7 +17,7 @@ export const metadata: Metadata = pageMetadata({
   absoluteTitle: true,
 });
 
-const CV_URL = 'https://drive.google.com/file/d/1gFk7svc3U1k2UMxgna9qsnyvqEOxEHYZ/view?usp=sharing';
+const CV_URL = 'https://drive.google.com/file/d/1jEux1nUceA2at8KFdiS1IaJQpM6w5DGq/view?usp=sharing';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/roberto-sanchez-figueroa/';
 
 /** Roles del hero — posicionamiento sport business actual (spec 003 FR-007). */
