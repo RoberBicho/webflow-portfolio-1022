@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
   path: '/trayectoria',
 });
 
-const CV_URL = '/cv/roberto-sanchez-cv.pdf';
+const CV_URL = 'https://drive.google.com/drive/u/0/folders/1fmZWZ2kgVw1dzMeFXeCntI8Vqa-Jw06r';
 
 type TLItem = {
   date: string;
@@ -212,8 +212,8 @@ const TABS: TabItem[] = [
   {
     label: 'CV',
     content: (
-      <a href={CV_URL} target="_blank" rel="noopener noreferrer" className={styles.cv} download>
-        Descargar Curriculum Vitae
+      <a href={CV_URL} target="_blank" rel="noopener noreferrer" className={styles.cv}>
+        Ver CV
       </a>
     ),
   },
